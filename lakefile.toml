@@ -1,0 +1,40 @@
+name = "almost-reflection-positivity-flow"
+version = "2.0.0"
+defaultTargets = [
+  "ReflectionPositivityAlgebra",
+  "TimeCrossingBreakdown",
+  "DiscreteHeatKernelLocalization",
+  "SpectralGapAndGhostObstructions",
+  "VersionOneDefectAudit",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "ReflectionPositivityAlgebra"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TimeCrossingBreakdown"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "DiscreteHeatKernelLocalization"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SpectralGapAndGhostObstructions"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "VersionOneDefectAudit"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

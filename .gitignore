@@ -1,0 +1,15 @@
+.lake/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+audit_out.txt
+pdflatex_final.log
+setup_repo.sh

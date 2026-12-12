@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.0in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\leanid}[1]{{\small\nolinkurl{#1}}}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\-}
+\makeatother
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{\textbf{Finite-Lattice Reflection Positivity, Gradient-Flow Breakdown, and Quantitative Almost Reflection Positivity via Discrete Heat-Kernel Localization}}
+
+\author{Lluis Eriksson\\
+Independent Researcher, \"Ostersund, Sweden\\
+\texttt{editor@airr.science}}
+
+\date{December 12, 2026 \\ \small Version 2 --- Record \texttt{ARR-2026-6GVNY9YDSY8V9B86}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, and formally verified Version~2 reconstruction of Record \texttt{ARR-2026-6GVNY9YDSY8V9B86}, isolating and proving from first principles the genuine finite-lattice mathematical core of reflection positivity (RP) under discrete diffusion and gradient-flow smearing while explicitly retracting all unproved four-dimensional continuum, nonlinear Wilson-flow, and Osterwalder--Schrader (OS) reconstruction assertions from Version~1. Over an arbitrary linearly ordered field $K$ (instantiated concretely by $\Q$ and $\R$), we establish five formally mechanized pillars:
+\begin{enumerate}
+\item \emph{Finite-Lattice OS Reflection Positivity Algebra and Spatial-Flow Preservation:} exact link-plane ($\Theta(t)=2M-1-t$, fixed-point-free) and site-plane reflection involutions, exact cross-plane block characterization of strict RP on the positive half-space $\calH_+$, positive finite-rank transfer-matrix RP, the closed-form massive propagator identity $\langle \Theta f, K_\rho f \rangle = \rho\bigl(\sum_{u=0}^{M-1}\rho^u f(M+u)\bigr)^2 \ge 0$ with exact time-shift contraction $\rho^2$, OS Cauchy--Schwarz and null-space radical properties, a universal half-space splitting identity isolating 100\% of any RP defect in the cross-plane interference $2\langle \Theta g_-, W g_+\rangle$, and exact preservation of strict RP under arbitrary (even non-symmetric and iterated) purely spatial smearing on finite space-time cylinders.
+\item \emph{Exact Breakdown of Strict RP under Time-Crossing Heat-Kernel Flow:} for the symmetric, doubly stochastic, $\Theta$-commuting 1D Neumann heat-kernel step $G_\tau$, we prove the exact single-spillover quadratic identity $\langle \Theta g, K_\rho g\rangle = \rho A^2 + 2AB + \rho B^2$ and a universal parametric breakdown theorem: for EVERY $M \ge 2$, $0 < \rho < 1$, and $0 < \tau \le 1/2$, an explicit two-site observable supported on $\{M, M+1\} \subset \calH_+$ yields $\langle \Theta(G_\tau f), K_\rho(G_\tau f)\rangle = -2(1-\rho)\tau^2 < 0$ after a single step, refuting any naive assertion that Euclidean time-crossing flow preserves strict RP. We also prove universal ultralocal breakdown ($-4\tau^2$), explicit integer witnesses ($9/8 \to -25/16$, $0 \to -1/4$, and the $R=2$ transition $+961/512 \to -9/4$), and single-step periodic-torus wrap-around breakdown at $t=2M-1$.
+\item \emph{Quantitative Almost Reflection Positivity via Cosh-Tilted Chernoff and Gaussian Localization:} exact finite-speed strict RP preservation for $m < R$ (Neumann) and $m \le d$ (repaired two-sided periodic torus buffer), an exact finite-volume Neumann superharmonic $\cosh$-tilting eigen-inequality $(G_\tau \Phi_\lambda)(x) \le M(\lambda,\tau)\Phi_\lambda(x)$ holding at every site including both boundaries, exact Schur-test $\ell^2$ cross-plane leakage control, the universal algebraic Chernoff almost-RP bound $\langle \Theta(G_\tau^m f), W(G_\tau^m f)\rangle \ge -4 C_W \lambda^{-R} M(\lambda,\tau)^m \|f\|_2^2$, its ballistic $\lambda=2$ specialization, and a transcendental-free Gaussian-exponent dyadic decay theorem $\ge -4 C_W 2^{-b}\|f\|_2^2$ whenever $b r \le R$, $m \le b s$, and $18 s \tau \le r^2$.
+\item \emph{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions:} exact coercivity survival ($\varepsilon < \mu$), symmetric two-sided Rayleigh distortion bounds $\gamma_{\min} - \frac{\gamma_{\min}\varepsilon+\varepsilon_T}{\mu-\varepsilon} \le R_\varepsilon(v) \le \gamma + \frac{\gamma\varepsilon+\varepsilon_T}{\mu-\varepsilon}$, the sharp gap-survival threshold $\varepsilon+\varepsilon_T < (1-\gamma)\mu$, parametric tachyonic gap-closing witnesses ($\varepsilon < \mu$ yet $R_\varepsilon > 1$), parametric negative-norm ghost modes ($\varepsilon > \mu$), and unconditional OS Cauchy--Schwarz failure under any ghost mode.
+\item \emph{Formal Adjudication of All Version~1 Defects (B--G):} machine-checked proofs of every structural obstruction documented in the Version~1 retraction audit---stationary gauge modes, correlated two-spin variance failure vs.\ exact product Efron--Stein bounds, commuting-semigroup isometry and $3$-$4$-$5$ non-symmetric rotation vs.\ reflection-intertwining symmetry, periodic wrap-around vs.\ two-sided buffers, endpoint-Jacobian failure vs.\ discrete path-integral Lipschitz bounds, and the finite-graph $1/N$ stationary floor.
+\end{enumerate}
+All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest verification suite (5/5 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \nolinkurl{lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction, Retraction Ledger, and Scope Boundary}
+\label{sec:intro}
+
+Osterwalder--Schrader reflection positivity (RP) \cite{OsterwalderSchrader1973,OsterwalderSchrader1975,OsterwalderSeiler1978,Seiler1982,GlimmJaffe1987} is the foundational positivity axiom enabling the reconstruction of a physical Hilbert space and positive self-adjoint Hamiltonian from Euclidean correlation functions on a lattice. On the other hand, L\"uscher's gradient flow \cite{Luscher2010} smears gauge fields isotropically in all four Euclidean spacetime directions via a parabolic diffusion equation. Because isotropic gradient flow diffuses observables across the Euclidean time reflection hyperplane, a fundamental structural tension arises:
+\begin{quote}
+\emph{Purely spatial smearing within fixed time slices preserves strict reflection positivity identically; isotropic (time-crossing) diffusion breaks strict reflection positivity in a single step for observables adjacent to the reflection plane, leaving only a quantitative ``almost reflection positivity'' whose negative defect is exponentially suppressed once observables are separated from the reflection plane by a buffer $R \gg \sqrt{m\tau}$.}
+\end{quote}
+
+The archived Version~1 of Record \texttt{ARR-2026-6GVNY9YDSY8V9B86} (February 2026) attempted to prove quantitative almost reflection positivity directly for nonlinear four-dimensional $\mathrm{SU}(N_c)$ Wilson-flowed observables in a conjectured continuum limit state $\omega_L^t$, and to deduce full Osterwalder--Schrader reconstruction (a separable Hilbert space and positive self-adjoint Hamiltonian $H \ge 0$). A rigorous self-audit conducted in July 2026 retracted Version~1's principal results (Proposition~3.8, Theorem~4.4, Proposition~5.3) and identified seven distinct mathematical defects (labeled A--G):
+\begin{itemize}
+\item \textbf{Defect A (Unconstructed limit state):} The continuum state $\omega_L^t$ depended on a companion Wilson-flow linearization theorem that had itself been retracted due to undamped gauge directions.
+\item \textbf{Defect B (Lemma~3.1 gauge-mode obstruction):} Pointwise heat-kernel domination of the unfixed Wilson-flow Jacobian is refuted by stationary vertex gauge variations supported on $2d$ incident links whenever $|E| > 2d$.
+\item \textbf{Defect C (Lemma~A.1 false for correlated measures):} The martingale-increment variance bound $\Var_\mu(\Phi) \le \frac{1}{4}\sum_e \osc_e(\Phi)^2$ holds for product measures \cite{EfronStein1981,McDiarmid1989} but fails for interacting (correlated) measures, as shown by a two-spin maximally correlated counterexample ($\Var=1 > \frac{1}{2}$).
+\item \textbf{Defect D (Theorem~5.1 false as stated):} Assuming commutation $\Theta \circ \alpha_\tau = \alpha_\tau \circ \Theta$ together with state invariance $\omega \circ \alpha_\tau = \omega$ produces an \emph{isometry} (zero decay, possibly non-symmetric unitary rotation), not a self-adjoint contraction $e^{-\tau H}$; OS symmetry requires the \emph{reflection intertwining} relation $\Theta \circ \alpha_\tau = \alpha_{-\tau} \circ \Theta$.
+\item \textbf{Defect E (Lemma~3.3 false on the periodic torus):} On a periodic temporal torus $\Z_{2M}$, a one-sided support condition $x_0 > \delta$ leaves the upper wrap-around boundary $t = 2M - 1 \sim 0$ completely unprotected: adjacent links wrap across the cut at graph distance $1$.
+\item \textbf{Defect F (Lemma~3.5 endpoint-derivative error):} Bounding a nonlinear map's oscillation by its Jacobian at a single endpoint rather than uniformly/integrated along a path fails already for $\Phi(x) = x^2$ at $x=0$.
+\item \textbf{Defect G (Lemma~3.1 missing stationary heat-kernel floor):} Every finite-graph heat kernel satisfies $\sum_y p_\tau(x,y)=1$, forcing $\max_y p_\tau(x,y) \ge 1/|V|$ at all flow times $\tau \ge 0$.
+\end{itemize}
+
+\subsection{Explicit Retraction and Version~2 Reconstruction}
+This Version~2 is a complete, self-contained mathematical reconstruction that separates what is \textbf{retracted} from what is \textbf{formally proved}:
+\begin{itemize}
+\item \textbf{Zero Continuum or Millennium Claims:} No unconditional four-dimensional continuum Yang--Mills existence theorem, no nonlinear $\mathrm{SU}(N_c)$ Wilson-flow Jacobian bound, no infinite-volume thermodynamic limit, and no Millennium mass-gap theorem is claimed or proved here.
+\item \textbf{Complete Formalization of the Finite-Lattice Linear/Kernel Theory:} Over an arbitrary linearly ordered field $K$, we prove from first principles the exact algebraic theory of finite-lattice RP, exact preservation under purely spatial smearing, exact single-step breakdown under time-crossing heat-kernel diffusion, finite-volume $\cosh$-tilted Chernoff and Gaussian-exponent $2^{-b}$ almost-RP bounds, sharp finite-volume spectral-gap distortion and ghost/tachyonic obstructions, and machine-checked formalizations of Defects~B--G together with their repaired finite-lattice counterparts (Table~\ref{tab:scope_boundary}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Retraction, Scope, and Formalization Boundary Ledger for \texttt{ARR-2026-6GVNY9YDSY8V9B86} Version~2. Every proved Version~2 statement maps 1:1 to a standalone zero-Mathlib Lean~4.36.0 declaration in namespace \texttt{AlmostRPFlow} (85 audited theorems, 0 \texttt{sorry}, standard axioms only) and an AST-audited zero-float SymPy/pytest suite.}
+\label{tab:scope_boundary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Version~1 Item / Version~2 Pillar} & \textbf{Exact Mathematical Status in Version~2} & \textbf{Lean~4.36.0 / SymPy Artifact} & \textbf{Epistemic Tier} \\
+\midrule
+v1 Continuum state $\omega_L^t$, Prop.~3.8, Thm.~4.4, Prop.~5.3 & \textbf{RETRACTED.} Continuum 4D $\mathrm{SU}(N_c)$ Wilson-flow limit and OS reconstruction are NOT proved or claimed here (Defect~A). & Explicitly retracted; fenced off in Section~\ref{sec:intro} & Retracted / Out of Scope \\
+\midrule
+v1 Defs.~2.2--2.7, Thm.~4.1 (lattice RP) & Reconstructed cleanly on finite chains $\mathrm{Fin}(2M)$ and cylinders $\mathrm{Fin}(2M)\times\mathrm{Fin}(S)$ over ordered field $K$. & \leanid{ReflectionPositivityAlgebra} (29 thms) / Suite~1 & Proved (Lean~4 + SymPy) \\
+\midrule
+Purely spatial smearing RP preservation & Proved: arbitrary (even non-symmetric) and $m$-step iterated spatial operators preserve strict RP identically on finite cylinders. & \leanid{spatialSmearIter_preserves_strict_rp}, \leanid{cylinder_tensor_kernel_rp} / Suite~1 & Proved (Lean~4 + SymPy) \\
+\midrule
+Time-crossing flow RP breakdown & Proved: exact single-spillover identity $\rho A^2+2AB+\rho B^2$, universal breakdown $-2(1-\rho)\tau^2 < 0$ for all $M\ge 2, 0<\rho<1, 0<\tau\le 1/2$, ultralocal $-4\tau^2$, periodic wrap and $R=2$ witnesses. & \leanid{TimeCrossingBreakdown} (16 thms) / Suite~2 & Proved (Lean~4 + SymPy) \\
+\midrule
+Almost-RP and Gaussian localization bounds & Proved: finite-speed strict RP ($m<R$, periodic $m\le d$), exact finite-volume $\cosh$-Chernoff bound, ballistic $\lambda=2$, and Gaussian dyadic decay $2^{-b}$ ($18s\tau\le r^2$). & \leanid{DiscreteHeatKernelLocalization} (18 thms) / Suite~3 & Proved (Lean~4 + SymPy) \\
+\midrule
+Spectral-gap distortion and ghost/tachyonic modes & Proved: coercivity survival ($\varepsilon<\mu$), symmetric two-sided Rayleigh distortion bounds, sharp gap threshold $\varepsilon+\varepsilon_T < (1-\gamma)\mu$, tachyonic and ghost witnesses, OS CS failure. & \leanid{SpectralGapAndGhostObstructions} (10 thms) / Suite~4 & Proved (Lean~4 + SymPy) \\
+\midrule
+v1 Defects B, C, D, E, F, G and repairs & All 6 Version~1 defects formally refuted with explicit witnesses AND paired with their exact repaired finite-lattice theorems. & \leanid{VersionOneDefectAudit} (12 thms) / Suite~5 & Proved (Lean~4 + SymPy) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Finite-Lattice OS Reflection Positivity Algebra and Spatial-Flow Preservation}
+\label{sec:rp_algebra}
+
+Throughout this paper, $K$ denotes an arbitrary linearly ordered field (formalized in core Lean~4.36.0 via \leanid{Lean.Grind.Field}, \leanid{Std.IsLinearOrder}, \leanid{Std.LawfulOrderLT}, and \leanid{Lean.Grind.OrderedRing}, with zero Mathlib dependencies). For any $n \in \N$ and $f, g : \mathrm{Fin}(n) \to K$, we write $\langle f, g \rangle := \sum_{i=0}^{n-1} f(i) g(i)$ and $\|f\|_2^2 := \langle f, f \rangle$.
+
+\subsection{Algebraic Cauchy--Schwarz and Schur's Test over $K$}
+To bound cross-plane bilinear forms without invoking square roots or real analysis, we mechanize finite-dimensional Cauchy--Schwarz and Schur's test \cite{Schur1911} purely algebraically over $K$.
+
+\begin{theorem}[Cauchy--Schwarz and Exact Algebraic Schur Test]
+\label{thm:schur}
+(\emph{Lean~4:} \leanid{cauchy_schwarz_N}, \leanid{schur_test_l2}, \leanid{schur_bilinear_sq_bound}.)
+For any $f, g : \mathrm{Fin}(n) \to K$, $\langle f, g\rangle^2 \le \|f\|_2^2 \|g\|_2^2$. Moreover, for any matrix $A : \mathrm{Fin}(m) \times \mathrm{Fin}(n) \to K$ and $r, c \ge 0$ satisfying $\sum_{j=0}^{n-1} |A_{i,j}| \le r$ for all $i$ and $\sum_{i=0}^{m-1} |A_{i,j}| \le c$ for all $j$,
+\begin{equation}
+\|A f\|_2^2 \le r c \, \|f\|_2^2, \qquad \langle u, A v \rangle^2 \le (r c) \, \|u\|_2^2 \|v\|_2^2.
+\label{eq:schur}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof sketch]
+Cauchy--Schwarz follows by expanding $\|f + t g\|_2^2 \ge 0$ at $t = -\langle f, g\rangle / \|g\|_2^2$ (with the degenerate case $\|g\|_2^2 = 0$ forcing $g \equiv 0$). For \eqref{eq:schur}, the square-root-free weighted Cauchy--Schwarz identity
+\[
+\Bigl(\sum_j |A_{i,j}|\Bigr)\Bigl(\sum_j |A_{i,j}| f_j^2\Bigr) - \Bigl(\sum_j |A_{i,j}| |f_j|\Bigr)^2
+= \frac{1}{2}\sum_{j,\ell} |A_{i,j}|\,|A_{i,\ell}|\,(|f_j|-|f_\ell|)^2 \ge 0
+\]
+yields $(Af)_i^2 \le r \sum_j |A_{i,j}| f_j^2$; summing over $i$ and exchanging the finite sums gives $\|Af\|_2^2 \le r c \|f\|_2^2$. Combining with Cauchy--Schwarz gives the bilinear bound.
+\end{proof}
+
+\subsection{Reflection Involutions, Cross-Plane Characterization, and Exact Kernels}
+
+\begin{definition}[Link-Plane and Site-Plane Reflections]
+On a finite Euclidean time chain $\mathrm{Fin}(2M)$ ($M \ge 1$), the \emph{link-plane reflection} $\Theta : \mathrm{Fin}(2M) \to \mathrm{Fin}(2M)$ is $\Theta(t) := 2M - 1 - t$, separating the negative half-space $\calH_- = \{t < M\}$ from the positive half-space $\calH_+ = \{t \ge M\}$ across the half-integer hyperplane $t = M - \tfrac{1}{2}$. The \emph{site-plane reflection} on $\mathrm{Fin}(2M+1)$ is $\Theta_{\mathrm{site}}(t) := 2M - t$. We define $(\Theta f)(t) := f(\Theta(t))$, the half-space support class $\mathcal{F}_+ := \{f : f(t)=0\ \forall t < M\}$, and the Osterwalder--Schrader bilinear form
+\[
+\langle f, g \rangle_{\Theta, W} := \langle \Theta f, W g \rangle = \sum_{i=0}^{2M-1} \sum_{j=0}^{2M-1} f(\Theta i) W_{i,j} g(j).
+\]
+A kernel $W$ is \emph{strictly reflection positive (RP)} on $\calH_+$ if $\langle f, f \rangle_{\Theta, W} \ge 0$ for all $f$ supported in $\calH_+$.
+\end{definition}
+
+\begin{theorem}[Reflection Involution, Block Characterization, and Factorized Transfer RP]
+\label{thm:rp_char}
+(\emph{Lean~4:} \leanid{linkReflect_invol}, \leanid{linkReflect_no_fixed}, \leanid{osForm_symm}, \leanid{osForm_rp_iff_cross_block_psd}, \leanid{osForm_factorized_transfer_rp}.)
+\begin{enumerate}
+\item $\Theta \circ \Theta = \mathrm{id}$, $\Theta$ has zero fixed points ($\Theta(t) \neq t$), swaps half-spaces ($\Theta(t) < M \iff t \ge M$), and preserves finite sums and $\ell^2$ norms ($\|\Theta f\|_2^2 = \|f\|_2^2$). By contrast, $\Theta_{\mathrm{site}}$ has the unique fixed plane $t = M$ (\leanid{siteReflect_fixed_iff}).
+\item If $W$ is symmetric ($W_{i,j} = W_{j,i}$) and $\Theta$-invariant ($W_{\Theta i, \Theta j} = W_{i,j}$), then $\langle f, g \rangle_{\Theta, W} = \langle g, f \rangle_{\Theta, W}$ and $\langle \Theta f, \Theta f \rangle_{\Theta, W} = \langle f, f \rangle_{\Theta, W}$.
+\item For any $f, g$ supported in $\calH_+$, letting $\mathrm{pos}(u) := M + u$ ($u \in \mathrm{Fin}(M)$),
+\[
+\langle f, g \rangle_{\Theta, W} = \sum_{u=0}^{M-1}\sum_{v=0}^{M-1} f(\mathrm{pos}(u))\, W_{\Theta(\mathrm{pos}(u)),\, \mathrm{pos}(v)}\, g(\mathrm{pos}(v)).
+\]
+Hence $W$ is strictly RP on $\calH_+$ if and only if the $M\times M$ cross-plane block $B_{u,v} := W_{\Theta(\mathrm{pos}(u)),\mathrm{pos}(v)}$ is positive semidefinite.
+\item In particular, if $B_{u,v} = \sum_{k=0}^{R-1} \lambda_k \phi_k(u)\phi_k(v)$ with $\lambda_k \ge 0$, then $W$ is strictly RP on $\calH_+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Massive Propagator RP, Ultralocal RP, OS Cauchy--Schwarz, and Contraction]
+\label{thm:exp_and_os}
+(\emph{Lean~4:} \leanid{expKernel_osForm_eq}, \leanid{expKernel_strict_rp}, \leanid{ultralocalKernel_strict_rp}, \leanid{os_cauchy_schwarz}, \leanid{os_null_space_ideal}, \leanid{expKernel_timeShift_contraction}.)
+\begin{enumerate}
+\item For the 1D massive Euclidean lattice propagator $K_\rho(x, y) := \rho^{|x-y|}$ ($\rho \ge 0$) and every $f$ supported in $\calH_+$,
+\begin{equation}
+\langle \Theta f, K_\rho f \rangle = \rho \left(\sum_{u=0}^{M-1} \rho^u f(M+u)\right)^2 \ge 0.
+\label{eq:exp_rp}
+\end{equation}
+Moreover, if $0 \le \rho \le 1$ and $f(2M-1) = 0$, the inward positive-time shift $(S_+ f)(t) = f(t-1)\mathbf{1}_{t > M}$ satisfies $\langle \Theta(S_+ f), K_\rho(S_+ f) \rangle = \rho^2 \langle \Theta f, K_\rho f \rangle \le \langle \Theta f, K_\rho f \rangle$.
+\item The ultralocal (white-noise) kernel $I_{x,y} = \delta_{x,y}$ satisfies $\langle \Theta f, I f \rangle = 0 \ge 0$ identically on $\calH_+$.
+\item For any symmetric $\Theta$-invariant RP kernel $W$ and $f, g$ supported in $\calH_+$, the OS Cauchy--Schwarz inequality $\langle f, g \rangle_{\Theta,W}^2 \le \langle f, f \rangle_{\Theta,W}\langle g, g \rangle_{\Theta,W}$ holds, and the OS null vectors form a radical ($\langle f, f \rangle_{\Theta,W} = 0 \implies \langle f, g \rangle_{\Theta,W} = 0$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal Half-Space Splitting and Exact Preservation under Purely Spatial Smearing}
+
+\begin{theorem}[Universal Half-Space Splitting Identity]
+\label{thm:splitting}
+(\emph{Lean~4:} \leanid{osForm_halfspace_splitting}, \leanid{osForm_halfspace_lower_bound}.)
+Let $W$ be any symmetric $\Theta$-invariant RP kernel on $\mathrm{Fin}(2M)$. For ANY function $g : \mathrm{Fin}(2M) \to K$ (not necessarily supported in $\calH_+$), decompose $g = g_+ + g_-$ where $g_+ := \mathbf{1}_{\{t \ge M\}} g$ and $g_- := \mathbf{1}_{\{t < M\}} g$. Then
+\begin{equation}
+\langle \Theta g, W g \rangle = \underbrace{\langle \Theta g_+, W g_+ \rangle}_{\ge 0} + \underbrace{\langle \Theta g_-, W g_- \rangle}_{\ge 0} + 2 \langle \Theta g_-, W g_+ \rangle \ge 2 \langle \Theta g_-, W g_+ \rangle.
+\label{eq:splitting}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Bilinearity and symmetry of $\langle \cdot, \cdot \rangle_{\Theta, W}$ give the equality. Since $g_+$ and $\Theta g_-$ are both supported in $\calH_+$, strict RP and $\Theta$-invariance ($\langle \Theta g_-, W g_- \rangle = \langle \Theta(\Theta g_-), W(\Theta g_-) \rangle \ge 0$) ensure both diagonal terms are non-negative. Thus 100\% of any RP violation arises from the cross-plane interference term $2\langle \Theta g_-, W g_+ \rangle$.
+\end{proof}
+
+Now consider a finite space-time cylinder $\Lambda = \mathrm{Fin}(2M) \times \mathrm{Fin}(S)$ with time reflection $(\Theta_{\mathrm{cyl}} f)(t, s) := f(\Theta t, s)$ and cylinder OS form $\langle \Theta_{\mathrm{cyl}} f, W f \rangle_{\mathrm{cyl}}$. A \emph{purely spatial smearing operator} $(P_{\mathrm{sp}} f)(t, s) := \sum_{s'=0}^{S-1} A_{s,s'} f(t, s')$ acts strictly within fixed Euclidean time slices $t = \mathrm{const}$.
+
+\begin{theorem}[Exact Preservation of Strict RP under Purely Spatial Smearing]
+\label{thm:spatial_rp}
+(\emph{Lean~4:} \leanid{spatialSmear_commutes_theta}, \leanid{spatialSmear_preserves_halfspace}, \leanid{spatialSmear_preserves_strict_rp}, \leanid{spatialSmearIter_preserves_strict_rp}, \leanid{cylinder_tensor_kernel_rp}.)
+\begin{enumerate}
+\item For any spatial operator $A : \mathrm{Fin}(S)\times\mathrm{Fin}(S) \to K$ (not necessarily symmetric), $P_{\mathrm{sp}}$ commutes identically with $\Theta_{\mathrm{cyl}}$ and maps $\calH_+$ into $\calH_+$.
+\item Consequently, for ANY strictly RP cylinder kernel $W$, ANY $m \ge 0$, and ANY $f$ supported in $\calH_+$, the $m$-step iterated spatial smearing $P_{\mathrm{sp}}^m f$ preserves strict reflection positivity identically:
+\[
+\langle \Theta_{\mathrm{cyl}}(P_{\mathrm{sp}}^m f), W (P_{\mathrm{sp}}^m f) \rangle_{\mathrm{cyl}} \ge 0.
+\]
+\item Moreover, if $W_T$ is strictly RP on $\mathrm{Fin}(2M)$ and $W_S(s_1,s_2) = \sum_{k=0}^{R-1} \mu_k \psi_k(s_1)\psi_k(s_2)$ ($\mu_k \ge 0$) is positive semidefinite on $\mathrm{Fin}(S)$, then the tensor kernel $W_T \otimes W_S$ is strictly RP on the cylinder $\Lambda$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Breakdown of Strict Reflection Positivity under Time-Crossing Heat-Kernel Flow}
+\label{sec:breakdown}
+
+We now show that adding diffusion in the Euclidean time direction fundamentally alters Theorem~\ref{thm:spatial_rp}: even though discrete Euclidean-time heat flow commutes with $\Theta$, it violates half-space invariance and destroys strict reflection positivity in a single step.
+
+\begin{definition}[Discrete Euclidean-Time Heat-Kernel Operators]
+For $M \ge 1$ and diffusion parameter $0 \le \tau \le 1/2$, the 1D \emph{Neumann (reflecting-boundary) heat-kernel step} $G_\tau = \mathrm{matVec}(P_\tau)$ on $\mathrm{Fin}(2M)$ acts by
+\[
+(G_\tau f)(t) = \begin{cases}
+(1-\tau) f(0) + \tau f(1), & t = 0,\\
+\tau f(t-1) + (1-2\tau) f(t) + \tau f(t+1), & 0 < t < 2M-1,\\
+\tau f(2M-2) + (1-\tau) f(2M-1), & t = 2M-1.
+\end{cases}
+\]
+On the periodic torus $\Z_{2M}$ ($M \ge 2$), the \emph{periodic heat-kernel step} $G_\tau^{\mathrm{per}}$ uses $(1-2\tau) f(t) + \tau f((t-1)\bmod 2M) + \tau f((t+1)\bmod 2M)$ at every site.
+\end{definition}
+
+\begin{proposition}[Structural Properties of $G_\tau$]
+(\emph{Lean~4:} \leanid{heatMatNeumann_symm}, \leanid{heatStepNeumann_commutes_theta}, \leanid{heatMatNeumann_row_sum}, \leanid{heatIterNeumann_l2_contraction}, \leanid{heatStepNeumann_preserves_sum}.)
+For $M \ge 1$ and $0 \le \tau \le 1/2$, $P_\tau$ is symmetric, $\Theta$-invariant, entrywise non-negative, and doubly stochastic (all row and column sums equal $1$). Consequently, $G_\tau$ commutes identically with $\Theta$, conserves total sum $\sum_t (G_\tau f)(t) = \sum_t f(t)$, and is an exact $\ell^2$ contraction: $\|G_\tau^m f\|_2^2 \le \|f\|_2^2$ for all $m \ge 0$.
+\end{proposition}
+
+\begin{theorem}[Exact Single-Spillover Identity and Universal Parametric Breakdown]
+\label{thm:universal_breakdown}
+(\emph{Lean~4:} \leanid{expKernel_single_spillover_identity}, \leanid{single_spillover_negative_criterion}, \leanid{universal_time_crossing_rp_breakdown_expKernel}, \leanid{universal_time_crossing_rp_breakdown_ultralocal}.)
+\begin{enumerate}
+\item \emph{Exact Single-Spillover Identity:} For any $M \ge 1$, any $\rho \in K$, and any $g : \mathrm{Fin}(2M) \to K$ vanishing for $t < M - 1$ (which holds automatically for $g = G_\tau f$ whenever $f \in \calH_+$), setting $B := g(M-1)$ and $A := \sum_{u=0}^{M-1}\rho^u g(M+u)$,
+\begin{equation}
+\langle \Theta g, K_\rho g \rangle = \rho A^2 + 2 A B + \rho B^2.
+\label{eq:spillover}
+\end{equation}
+\item \emph{Universal Parametric Breakdown for $K_\rho$:} For EVERY $M \ge 2$, EVERY $0 < \rho < 1$, and EVERY $0 < \tau \le 1/2$, define $D_2 := \tau + \rho(1-\tau)$ (if $M=2$) or $D_{\ge 3} := \tau + \rho(1-2\tau) + \rho^2\tau$ (if $M \ge 3$), and set $c := (1-\tau+\rho\tau)/D_M$. Then the two-site observable $f \in \calH_+$ with $f(M)=1$, $f(M+1)=-c$, and $f(t)=0$ otherwise satisfies $B = \tau$, $A = -\tau$, $\langle \Theta f, K_\rho f \rangle \ge 0$ before flow, and
+\begin{equation}
+\langle \Theta(G_\tau f), K_\rho (G_\tau f) \rangle = -2(1-\rho)\tau^2 < 0
+\label{eq:univ_neg}
+\end{equation}
+after ONE single time-crossing heat-kernel step!
+\item \emph{Universal Breakdown for the Ultralocal Kernel $I$:} For EVERY $M \ge 2$ and EVERY $0 < \tau \le 1/2$, the two-site observable $f(M)=1, f(M+1)=-\tau^{-1}$ satisfies $\langle \Theta f, I f \rangle = 0$ before flow and $\langle \Theta(G_\tau f), I(G_\tau f) \rangle = -4\tau^2 < 0$ after one step.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact Rational Witnesses and Flowed Gram Eigenvalues]
+Concrete integer/rational witnesses formalized in Lean~4.36.0 and independently cross-checked in exact SymPy arithmetic (Figure~\ref{fig:fig1}) sharpen Theorem~\ref{thm:universal_breakdown}:
+\begin{itemize}
+\item \emph{Massive propagator ($M=2, \rho=\tfrac{1}{2}, \tau=\tfrac{1}{4}$):} For $f=(0,0,5,-7)$, $\langle \Theta f, K_{1/2} f\rangle = \tfrac{9}{8} > 0$, whereas $\langle \Theta(G_{1/4} f), K_{1/2}(G_{1/4} f)\rangle = -\tfrac{25}{16} < 0$ (\leanid{witness_expKernel_M2_concrete}). Moreover, the $2\times 2$ flowed OS Gram matrix on $\calH_+$ has exact rational trace $\tfrac{47}{64}$ and determinant $-\tfrac{75}{4096} < 0$, proving one strictly positive and one strictly negative eigenvalue.
+\item \emph{Ultralocal kernel ($M=2, \tau=\tfrac{1}{4}$):} For $f=(0,0,1,-4)$, $\langle \Theta f, I f\rangle = 0$ transitions to $\langle \Theta(G_{1/4} f), I(G_{1/4} f)\rangle = -\tfrac{1}{4} < 0$ (\leanid{witness_ultralocal_M2_integer}).
+\item \emph{Periodic-torus wrap-around ($M=3, \tau=\tfrac{1}{4}$):} For $f=(0,0,0,0,-4,1)$ supported at distance $2$ from the central cut $t = 2.5$, one Neumann step preserves strict RP ($=0$), whereas one periodic step wraps $5 \to 0$ and gives $-\tfrac{1}{4} < 0$ (\leanid{witness_periodic_wrap_single_step_breakdown}).
+\item \emph{Multi-step $R=2$ transition ($M=3, \rho=\tfrac{1}{2}, \tau=\tfrac{1}{4}$):} For $f=(0,0,0,0,24,-37)$ supported at distance $R=2$ from the cut, at $m=1$ step ($m<R$) strict RP holds with exact value $+\tfrac{961}{512} > 0$, whereas at $m=2$ steps ($m=R$) cross-plane spillover yields $-\tfrac{9}{4} < 0$ (\leanid{witness_multistep_R2_transition}).
+\end{itemize}
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_spatial_vs_time_crossing_rp.pdf}
+\caption{Contrast between spatial and time-crossing diffusion. (a) Universal single-step violation $\langle \Theta(G_\tau f), K_\rho(G_\tau f)\rangle = -2(1-\rho)\tau^2 < 0$ for two-site observables on $\{M,M+1\}$ across $\tau\in(0,1/2]$ and $\rho\in\{1/4,1/2,3/4\}$. (b) Exact cylinder spatial smearing ($6\times 4$, $m=0,\dots,3$, scaled $\times 10^{-1}$) stays strictly positive, while time-crossing flow on $R=2$ transitions from $+\frac{961}{512}$ ($m=1$) to $-\frac{9}{4}$ ($m=2$), and periodic wrap-around breaks RP ($-\frac{1}{4}$) in one step.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Quantitative Almost Reflection Positivity via Discrete Heat-Kernel Localization}
+\label{sec:localization}
+
+Having established that strict RP fails whenever time-crossing diffusion reaches the reflection plane, we now prove exact finite-volume localization bounds quantifying how fast the negative RP defect decays as the buffer distance $R$ increases.
+
+\begin{definition}[Buffered Support and Two-Sided Torus Buffer]
+For $R \in \N$, $f : \mathrm{Fin}(2M)\to K$ is \emph{buffered at distance $R$} (\leanid{BufferedPlus}) if $f(x) = 0$ whenever $x + 1 < M + R$ (so $R=1$ is $\calH_+$, $R=2$ is $\{M+1,\dots,2M-1\}$, etc.). On the periodic torus $\Z_{2M}$, $f$ has a \emph{two-sided buffer of width $d$} (\leanid{TwoSidedBuffered}) if $f(x)=0$ whenever $x < M+d$ or $x + d \ge 2M$.
+\end{definition}
+
+\begin{theorem}[Finite Speed of Discrete Propagation]
+\label{thm:finite_speed}
+(\emph{Lean~4:} \leanid{heatIterNeumann_finite_speed_strict_rp}, \leanid{heatIterPeriodic_two_sided_strict_rp}.)
+Let $W$ be any strictly RP kernel on $\mathrm{Fin}(2M)$ and $\tau \in K$.
+\begin{enumerate}
+\item If $M \ge 1$, $f$ is buffered at distance $R$, and $m < R$, then $G_\tau^m f$ remains supported in $\calH_+$ and satisfies strict RP: $\langle \Theta(G_\tau^m f), W(G_\tau^m f)\rangle \ge 0$.
+\item On the periodic torus $\Z_{2M}$ ($M \ge 2$), if $f$ satisfies the two-sided buffer condition of width $d$ and $m \le d$, then $(G_\tau^{\mathrm{per}})^m f$ remains supported in $\calH_+$ and satisfies strict RP.
+\end{enumerate}
+\end{theorem}
+
+For $m \ge R$, leakage into $\calH_-$ occurs. To bound it purely algebraically on finite volume $\mathrm{Fin}(2M)$ without infinite-lattice truncation errors, we introduce the Neumann-adapted $\cosh$ tilting function
+\[
+\Phi_\lambda(x) := \lambda^{2M - 1 - x} + \lambda^{-(2M - 1 - x)} \qquad (\lambda > 1),
+\]
+together with the discrete lazy-walk moment generating factor $M(\lambda, \tau) := 1 + \tau(\lambda + \lambda^{-1} - 2) = 1 + \tau \frac{(\lambda-1)^2}{\lambda} \ge 1$.
+
+\begin{lemma}[Finite-Volume Neumann Superharmonic $\cosh$-Tilting]
+\label{lem:cosh_chernoff}
+(\emph{Lean~4:} \leanid{heatStepNeumann_coshTilt_le}, \leanid{heatIterNeumann_coshTilt_le}, \leanid{heatPowMatNeumann_cross_plane_chernoff}, \leanid{heatPowMatNeumann_row_cross_plane_chernoff}.)
+For every $M \ge 1$, $\lambda > 1$, $0 \le \tau \le 1/2$, and every site $x \in \mathrm{Fin}(2M)$---including both reflecting boundaries $x=0$ and $x=2M-1$---we have
+\[
+(G_\tau \Phi_\lambda)(x) \le M(\lambda, \tau)\,\Phi_\lambda(x), \qquad (G_\tau^m \Phi_\lambda)(x) \le M(\lambda, \tau)^m\,\Phi_\lambda(x) \quad (\forall m \ge 0).
+\]
+Consequently, denoting the $m$-step transition matrix by $P_\tau^m$, for every $R \ge 0$, every $j$ with $M+R \le j+1$, and every $i < M$, both cross-plane column and row masses satisfy the exact finite-volume Chernoff bound \cite{Chernoff1952}:
+\begin{equation}
+\sum_{i < M} (P_\tau^m)_{i,j} \le 2\,\lambda^{-R}\,M(\lambda, \tau)^m, \qquad
+\sum_{j \ge M+R-1} (P_\tau^m)_{i,j} \le 2\,\lambda^{-R}\,M(\lambda, \tau)^m.
+\label{eq:cosh_chernoff}
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof sketch]
+At interior sites $0 < x < 2M-1$, both $\lambda^{\pm(2M-1-x)}$ are exact eigenfunctions of $G_\tau$ with eigenvalue $M(\lambda,\tau)$. At $x=2M-1$, $\Phi_\lambda(2M-1)=2$ and $\Phi_\lambda(2M-2)=\lambda+\lambda^{-1}$, so $(G_\tau\Phi_\lambda)(2M-1) = 2 + \tau(\lambda+\lambda^{-1}-2) \le 2 M(\lambda,\tau)$. At $x=0$, monotonicity $\Phi_\lambda(1) \le \Phi_\lambda(0)$ (since $\lambda^k - \lambda^{-(k+1)} \ge 0$ for $\lambda > 1$) yields $(G_\tau \Phi_\lambda)(0) \le \Phi_\lambda(0) \le M(\lambda,\tau)\Phi_\lambda(0)$. Iteration gives $(G_\tau^m \Phi_\lambda)(j) \le M(\lambda,\tau)^m \Phi_\lambda(j)$. For $i < M$, $\Phi_\lambda(i) \ge \lambda^M$, while for $j \ge M+R-1$, $\Phi_\lambda(j) \le 2\lambda^{M-R}$; dividing by $\lambda^M$ yields the column bound in \eqref{eq:cosh_chernoff}. Applying the reflected test function $\Theta\Phi_\lambda(x) = \lambda^x + \lambda^{-x}$ yields the symmetric row bound.
+\end{proof}
+
+Combining Lemma~\ref{lem:cosh_chernoff}, Schur's test (Theorem~\ref{thm:schur}), the half-space splitting bound (Theorem~\ref{thm:splitting}), and the purely algebraic block-Bernoulli upper envelope $(1+u)^s \le 2$ (for $2su \le 1$, \leanid{powK_one_add_le_two}), we obtain our main quantitative localization theorem.
+
+\begin{theorem}[Quantitative Almost Reflection Positivity: Chernoff, Ballistic, and Gaussian Forms]
+\label{thm:almost_rp}
+(\emph{Lean~4:} \leanid{heatIterNeumann_leakage_l2_chernoff}, \leanid{quantitative_almost_rp_chernoff}, \leanid{quantitative_almost_rp_ballistic_lam2}, \leanid{quantitative_almost_rp_gaussian_dyadic}.)
+Let $M \ge 1$, $0 \le \tau \le 1/2$, and let $W$ be any symmetric $\Theta$-invariant RP kernel on $\mathrm{Fin}(2M)$ with Schur norm $\max_i \sum_j |W_{i,j}| \le C_W$. For any observable $f$ buffered at distance $R$ from $\calH_-$ and any $m \ge 0$:
+\begin{enumerate}
+\item \emph{Universal Algebraic Chernoff Bound:} For every tilting parameter $\lambda > 1$,
+\begin{equation}
+\langle \Theta(G_\tau^m f), W(G_\tau^m f) \rangle \ge -4\, C_W \, \lambda^{-R}\left(1 + \tau\frac{(\lambda-1)^2}{\lambda}\right)^m \|f\|_2^2.
+\label{eq:almost_rp_chernoff}
+\end{equation}
+\item \emph{Ballistic / Large-Deviation Specialization ($\lambda = 2$):}
+\[
+\langle \Theta(G_\tau^m f), W(G_\tau^m f) \rangle \ge -4\, C_W \, 2^{-R}\left(1 + \frac{\tau}{2}\right)^m \|f\|_2^2.
+\]
+\item \emph{Transcendental-Free Gaussian-Exponent Dyadic Decay ($2^{-b}$):} For any integers $b, r, s \in \N$ with $r \ge 1$, $b r \le R$, $m \le b s$, and Gaussian-regime scaling $18 s \tau \le r^2$ (equivalently $R^2 / (m\tau) \ge 18 b$), setting $\lambda := 1 + 3/r$ yields $\lambda^{-R} M(\lambda,\tau)^m \le 2^{-b}$, and hence
+\begin{equation}
+\langle \Theta(G_\tau^m f), W(G_\tau^m f) \rangle \ge -4\, C_W \, 2^{-b} \, \|f\|_2^2.
+\label{eq:almost_rp_gaussian}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+Restricting $P_\tau^m$ to the cross-plane block $B_{i,j} = (P_\tau^m)_{i,j}\mathbf{1}_{i<M,\ j\ge M+R-1}$, Lemma~\ref{lem:cosh_chernoff} bounds both row and column $\ell^1$ sums of $B$ by $\varepsilon := 2\lambda^{-R} M(\lambda,\tau)^m$, so Schur's test gives $\|(G_\tau^m f)_-\|_2^2 \le \varepsilon^2 \|f\|_2^2$. Since $\|(G_\tau^m f)_+\|_2^2 \le \|G_\tau^m f\|_2^2 \le \|f\|_2^2$, Theorem~\ref{thm:schur} and Theorem~\ref{thm:splitting} yield \eqref{eq:almost_rp_chernoff} without taking square roots (\leanid{almost_rp_from_leakage_norm}). For \eqref{eq:almost_rp_gaussian}, Bernoulli's inequality (\leanid{bernoulli_ge}) gives $(1+3/r)^r \ge 4$, while $2 s \cdot \tau \frac{(3/r)^2}{1+3/r} \le \frac{18 s \tau}{r^2} \le 1$ gives $M(1+3/r,\tau)^s \le 2$; each block therefore contributes factor $\le \frac{2}{4} = \frac{1}{2}$, and raising to the $b$-th power yields $2^{-b}$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_chernoff_gaussian_localization.pdf}
+\caption{Exact rational verification of discrete heat-kernel localization on $2M = 32$ ($\tau = 1/4$). (a) Exact cross-plane leakage mass $\max_{j \ge M+R-1}\sum_{i<M} P^m_{i,j}$ vs.\ buffer distance $R$ for $m \in \{4, 8, 12, 16\}$. (b) Comparison at $m = 8$ between exact leakage mass, the optimized finite-volume $\cosh$-Chernoff bound $2\lambda^{-R}M(\lambda,\tau)^m$, the ballistic $\lambda=2$ envelope, and the exact finite-speed zero-leakage horizon $R > m$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions}
+\label{sec:spectral_gap}
+
+When an exact OS Gram matrix $G_0 \succeq 0$ and transfer quadratic form $T_0$ on an excited subspace are replaced by almost-RP flowed counterparts $G_\varepsilon = G_0 + E$ and $T_{\varepsilon_T} = T_0 + E_T$ satisfying $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$ and $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, two distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
+
+\begin{theorem}[Coercivity Survival and Symmetric Two-Sided Rayleigh Distortion]
+\label{thm:spectral_distortion}
+(\emph{Lean~4:} \leanid{almost_rp_coercivity_survival}, \leanid{almost_rp_rayleigh_upper_distortion}, \leanid{almost_rp_rayleigh_lower_distortion}, \leanid{spectral_gap_survival_threshold}.)
+Fix a nonzero excited vector $v$ ($\|v\|_2^2 > 0$) with unperturbed OS coercivity $\langle v, G_0 v\rangle \ge \mu \|v\|_2^2$ ($\mu > 0$) and transfer bounds $\gamma_{\min} \langle v, G_0 v\rangle \le \langle v, T_0 v\rangle \le \gamma \langle v, G_0 v\rangle$ ($0 \le \gamma_{\min} \le \gamma < 1$). Suppose $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$, $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, and $\varepsilon < \mu$. Then:
+\begin{enumerate}
+\item \emph{Positive-Definiteness Survival:} $\langle v, G_\varepsilon v\rangle \ge (\mu - \varepsilon)\|v\|_2^2 > 0$ (no negative-norm ghost at $v$).
+\item \emph{Symmetric Two-Sided Rayleigh Envelope:} The perturbed transfer ratio $R_\varepsilon(v) := \frac{\langle v, (T_0+E_T) v\rangle}{\langle v, (G_0+E) v\rangle}$ obeys
+\begin{equation}
+\gamma_{\min} - \frac{\gamma_{\min}\varepsilon + \varepsilon_T}{\mu - \varepsilon}
+\;\le\; R_\varepsilon(v) \;\le\;
+\gamma + \frac{\gamma\varepsilon + \varepsilon_T}{\mu - \varepsilon}.
+\label{eq:rayleigh_band}
+\end{equation}
+\item \emph{Sharp Gap-Survival Threshold:} Whenever $\varepsilon + \varepsilon_T < (1 - \gamma)\mu$, the physical mass gap survives strictly ($R_\varepsilon(v) < 1$), with explicit lower bound
+\[
+1 - R_\varepsilon(v) \ge \frac{(1 - \gamma)\mu - (\varepsilon + \varepsilon_T)}{\mu - \varepsilon} > 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Subtlety Caught During Lean Formalization]
+A naive heuristic for the lower bound in \eqref{eq:rayleigh_band} might expect denominator $\mu + \varepsilon$ (from upper-bounding $G_0 + E$). During Lean~4 mechanization, that stronger denominator proved \emph{false} at $\gamma_{\min} = 0$, $E = -\varepsilon$, $E_T = -\varepsilon_T$: for $\mu=1/4, \varepsilon=1/16, \varepsilon_T=1/32$, $R_\varepsilon = -1/6 < -1/10 = -\varepsilon_T/(\mu+\varepsilon)$. The exact universal lower bound requires the symmetric denominator $\mu - \varepsilon$ on both sides of \eqref{eq:rayleigh_band}.
+\end{remark}
+
+\begin{theorem}[Sharpness: Parametric Tachyonic and Ghost Obstructions]
+\label{thm:ghosts}
+(\emph{Lean~4:} \leanid{ghost_mode_parametric_obstruction}, \leanid{gap_closing_tachyonic_obstruction}, \leanid{os_cauchy_schwarz_failure_under_ghost}, \leanid{concrete_three_regime_rational_witness}.)
+Consider $G_0 = \mathrm{diag}(1, \mu)$, $T_0 = \mathrm{diag}(1, \gamma\mu)$, $E = \mathrm{diag}(0, -\varepsilon)$, $E_T = \mathrm{diag}(0, \varepsilon_T)$ on $K^2$, with vacuum $u=(1,0)$ and excited mode $v=(0,1)$:
+\begin{enumerate}
+\item \emph{Tachyonic Gap Closure Before Ghosts:} Even when $0 < \varepsilon < \mu$ (so $G_\varepsilon \succ 0$ has no ghosts), whenever $\varepsilon + \varepsilon_T > (1-\gamma)\mu$, the effective transfer ratio satisfies $R_\varepsilon(v) = \frac{\gamma\mu+\varepsilon_T}{\mu-\varepsilon} > 1$, demonstrating that the threshold in Theorem~\ref{thm:spectral_distortion}(3) is exact and sharp.
+\item \emph{Negative-Norm Ghost Mode:} Whenever $\varepsilon > \mu$, $\langle v, G_\varepsilon v\rangle = \mu - \varepsilon < 0$.
+\item \emph{Universal Failure of OS Cauchy--Schwarz:} For ANY matrix $G$ possessing a positive-norm vector $u$ ($\langle u, G u\rangle > 0$) and a negative-norm ghost $v$ ($\langle v, G v\rangle < 0$), we have $\langle u, G u\rangle\langle v, G v\rangle < 0 \le \langle u, G v\rangle^2$, breaking OS Cauchy--Schwarz unconditionally and obstructing OS Hilbert-space construction.
+\item \emph{Concrete Rational Three-Regime Witness ($\mu = \tfrac{1}{4}, \gamma = \tfrac{1}{2}$):} Safe $(\varepsilon,\varepsilon_T)=(\tfrac{1}{16},\tfrac{1}{32})$ gives norm $\tfrac{3}{16} > 0$ and $R_\varepsilon = \tfrac{5}{6} < 1$; tachyonic $(\tfrac{1}{16},\tfrac{1}{8})$ keeps norm $\tfrac{3}{16} > 0$ yet yields $R_\varepsilon = \tfrac{4}{3} > 1$; ghost $(\tfrac{3}{8}, 0)$ gives norm $-\tfrac{1}{8} < 0$ and violates OS Cauchy--Schwarz (Figure~\ref{fig:fig3}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_spectral_gap_and_ghost_phase_diagram.pdf}
+\caption{Finite-volume spectral stability under almost reflection positivity ($\gamma = 1/2$). (a) Three-regime phase diagram in $(\varepsilon/\mu, \varepsilon_T/\mu)$ showing the safe gap-preserving triangle $\varepsilon+\varepsilon_T < (1-\gamma)\mu$, the tachyonic gap-closing strip ($\varepsilon < \mu$ yet $R_\varepsilon \ge 1$), the negative-norm ghost half-plane ($\varepsilon > \mu$), and the three exact rational witnesses. (b) Symmetric two-sided Rayleigh distortion envelope \eqref{eq:rayleigh_band} along $\varepsilon_T = \varepsilon/2$, crossing $R_\varepsilon = 1$ at the sharp threshold $\varepsilon/\mu = 1/3$.}
+\label{fig:fig3}
+\end{figure}
+
+\section{Formal Adjudication of All Version~1 Defects (B--G) and Repaired Counterparts}
+\label{sec:defects}
+
+To close the retraction audit of Version~1 with machine-checked precision, Module~5 (\leanid{VersionOneDefectAudit}) formalizes every mathematical obstruction B--G alongside its exact repaired finite-lattice counterpart:
+
+\begin{theorem}[Formal Resolution of Version~1 Defects B--G]
+\label{thm:defects}
+(\emph{Lean~4 module:} \leanid{VersionOneDefectAudit}.)
+Over any linearly ordered field $K$:
+\begin{enumerate}
+\item \emph{Defect B (Gauge-Mode Stationarity Refutes v1 Lemma~3.1; \leanid{defectB_gauge_mode_refutes_heat_domination}):} If $k = 2d < N = |E|$ and each incident heat-kernel weight obeys $p_i \le 1/N$, then $\sum_{i=1}^k p_i \le k/N < 1$, contradicting a stationary unit-norm vertex gauge variation $1 \le \sum_{i=1}^k p_i$.
+\item \emph{Defect C (Correlated vs.\ Product Two-Spin Variance; \leanid{defectC_correlated_twospin_refutes_lemmaA1}, \leanid{defectC_repaired_product_twospin_variance_bound}):} Under the maximally correlated measure $\mu(0,0)=\mu(1,1)=\frac{1}{2}$ and $\Phi(s_1,s_2) = s_1 + s_2$, $\Var_\mu(\Phi) = 1 > \frac{1}{2} = \frac{1}{4}(1^2+1^2)$, refuting v1 Lemma~A.1. Conversely, for ANY product measure $(1-p,p)\otimes(1-q,q)$ ($0\le p,q\le 1$) and any $\Phi$ with coordinate oscillations $\le c_1, c_2$, the exact law of total variance yields $\Var_{\mu_1\otimes\mu_2}(\Phi) \le \frac{1}{4}(c_1^2 + c_2^2)$ \cite{EfronStein1981}.
+\item \emph{Defect D (Commuting Isometry vs.\ Reflection Intertwining; \leanid{defectD_commuting_invariance_forces_isometry}, \leanid{defectD_pythagorean_rotation_counterexample}, \leanid{defectD_repaired_reflection_intertwining_symmetry}):} Any $W$-preserving operator $A$ commuting with $\Theta$ is an exact OS isometry ($\langle \Theta(Af), W(Af)\rangle = \langle \Theta f, W f\rangle$, zero decay), exemplified by the Pythagorean orthogonal rotation $U = \frac{1}{5}\begin{psmallmatrix}3 & -4\\ 4 & 3\end{psmallmatrix}$ ($U_{0,1} = -\frac{4}{5} \neq \frac{4}{5} = U_{1,0}$, refuting v1 Theorem~5.1). Conversely, under the true OS \emph{reflection intertwining} relation $\Theta \circ A = A^{-1} \circ \Theta$ and $\langle A^{-1}u, W v\rangle = \langle u, W(Av)\rangle$, $A$ is strictly OS-symmetric: $\langle \Theta(Af), W g\rangle = \langle \Theta f, W(Ag)\rangle$.
+\item \emph{Defect E (Periodic Wrap-Around vs.\ Two-Sided Buffer; \leanid{defectE_periodic_torus_wrap_refutes_lemma33}, \leanid{defectE_repaired_two_sided_periodic_distance}):} On $\Z_{2M}$ ($M\ge 2$), $x=2M-1 \in \calH_+$ and $y=0 \in \calH_-$ are adjacent at periodic distance $1$ despite linear separation $|x-y|=2M-1$ (refuting v1 Lemma~3.3). Conversely, inside the two-sided buffer $M+d \le x < 2M-d$, every $y < M$ has true periodic distance $\ge d+1$.
+\item \emph{Defect F (Endpoint Jacobian vs.\ Path Integral; \leanid{defectF_endpoint_jacobian_refutes_lemma35}, \leanid{defectF_repaired_path_lipschitz_bound}):} For $\Phi(x) = x^2$, $|\Phi'(0)|\cdot|1-0| = 0 < 1 = |\Phi(1)-\Phi(0)|$ (refuting v1 Lemma~3.5), whereas along any discrete path with uniform step Lipschitz constant $L$, $|\Phi(x_n)-\Phi(x_0)| \le L\sum_{k=0}^{n-1}|x_{k+1}-x_k|$.
+\item \emph{Defect G (Finite-Graph Stationary Floor; \leanid{defectG_finite_graph_stationary_floor}, \leanid{defectG_heatPowMatNeumann_stationary_floor}):} Every probability row on $N \ge 1$ vertices ($\sum_y p_y = 1$) satisfies $\exists y,\ p_y \ge 1/N$; in particular, every row of $P_\tau^m$ on $\mathrm{Fin}(2M)$ attains $\ge (2M)^{-1}$ for all $m \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification, Zero-Float Reproducibility, and Limitations}
+\label{sec:verification}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Complete 1:1 Verification Artifact Manifest for \texttt{ARR-2026-6GVNY9YDSY8V9B86} Version~2 (Lean~4.36.0 standalone zero-Mathlib + AST-audited zero-float SymPy/pytest).}
+\label{tab:manifest}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.55cm} >{\centering\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}}
+\toprule
+\textbf{Lean~4.36.0 Module} & \textbf{Audited} & \textbf{Key Formalized Theorems} & \textbf{SymPy Mirror} \\
+\midrule
+\leanid{ReflectionPositivityAlgebra} & 29 & Cauchy--Schwarz, Schur test, $\Theta$ involutions, cross-plane RP char., $K_\rho$ and $I$ RP, OS CS/radical, time-shift $\rho^2$, half-space splitting, spatial smearing and cylinder tensor RP & Suite~1 (PASS) \\
+\leanid{TimeCrossingBreakdown} & 16 & Neumann $G_\tau$ symmetry/$\Theta$-commutation/$\ell^2$-contraction, single-spillover identity, universal $-2(1-\rho)\tau^2$ and $-4\tau^2$ breakdown, rational/periodic/$R=2$ witnesses & Suite~2 (PASS) \\
+\leanid{DiscreteHeatKernelLocalization} & 18 & Finite-speed strict RP ($m<R$, periodic $m\le d$), $P_\tau^m$ symmetry, $\cosh$-tilting superharmonic inequality, Chernoff/ballistic/Gaussian $2^{-b}$ almost-RP & Suite~3 (PASS) \\
+\leanid{SpectralGapAndGhostObstructions} & 10 & Coercivity survival, symmetric two-sided Rayleigh bounds, sharp threshold $\varepsilon+\varepsilon_T<(1-\gamma)\mu$, tachyonic/ghost obstructions, OS CS failure & Suite~4 (PASS) \\
+\leanid{VersionOneDefectAudit} & 12 & Formal refutations and repairs of Version~1 Defects B, C, D, E, F, and G & Suite~5 (PASS) \\
+\midrule
+\leanid{AuditAxioms} (\textbf{Total}) & \textbf{85} & \texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \texttt{native\_decide}; axioms strictly in \texttt{[propext, Classical.choice, Quot.sound]} & 7/7 \texttt{pytest -W error}, 0 floats \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All artifacts are released under the MIT license in public repository \url{https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.0}) with deterministic GitHub Actions CI running:
+\begin{enumerate}
+\item \texttt{lake build} on pinned \texttt{leanprover/lean4:v4.36.0} with \texttt{-DwarningAsError=true} and zero external Lean dependencies;
+\item \leanid{lake env lean lean/AuditAxioms.lean} confirming 85 audited declarations in \leanid{AlmostRPFlow} and 0 forbidden axioms (\leanid{sorryAx}, \leanid{ofReduceBool}, \leanid{trustCompiler});
+\item \leanid{python3 src/verify_zero_float.py} and \leanid{pytest -v -W error tests/} verifying AST zero-float compliance (0 violations across \leanid{src/} and \leanid{tests/}), exact symbolic/rational proofs across all five suites, and writing \leanid{data/verification_summary.json}.
+\end{enumerate}
+
+\paragraph{Explicit Limitations and Open Directions.}
+This Version~2 intentionally restricts itself to finite-lattice linear and kernel-level reflection positivity, discrete linear heat-kernel diffusion, and finite-dimensional spectral perturbation theory. Establishing quantitative almost reflection positivity for \emph{nonlinear}, gauge-covariant 4D $\mathrm{SU}(N_c)$ Wilson flow (controlling the gauge-fixed DeTurck flow Jacobian uniformly in the lattice spacing $a \to 0$ and volume $L \to \infty$ under non-product interacting Wilson measures) remains a completely open analytical problem outside the scope of this finite-lattice reconstruction.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

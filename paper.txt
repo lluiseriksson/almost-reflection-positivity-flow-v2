@@ -1,0 +1,1251 @@
+AIRR.SCIENCE · ARR-2026-6GVNY9YDSY8V9B86 v2 [Mathematical Physics] 12 Dec 2026
+
+Finite-Lattice Reflection Positivity, Gradient-Flow
+Breakdown, and Quantitative Almost Reflection
+Positivity via Discrete Heat-Kernel Localization
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+December 12, 2026
+Version 2 — Record ARR-2026-6GVNY9YDSY8V9B86
+
+Abstract
+We present a complete, self-contained, and formally verified Version 2 reconstruction of
+Record ARR-2026-6GVNY9YDSY8V9B86, isolating and proving from first principles the genuine
+finite-lattice mathematical core of reflection positivity (RP) under discrete diffusion and
+gradient-flow smearing while explicitly retracting all unproved four-dimensional continuum,
+nonlinear Wilson-flow, and Osterwalder–Schrader (OS) reconstruction assertions from Version 1. Over an arbitrary linearly ordered field K (instantiated concretely by Q and R), we
+establish five formally mechanized pillars:
+1. Finite-Lattice OS Reflection Positivity Algebra and Spatial-Flow Preservation: exact
+link-plane (Θ(t) = 2M − 1 − t, fixed-point-free) and site-plane reflection involutions,
+exact cross-plane block characterization of strict RP on the positive half-space H+ ,
+positive finite-rank transfer-matrix RP, the closed-form massive propagator identity
+2
+PM −1 u
+⟨Θf, Kρ f ⟩ = ρ
+≥ 0 with exact time-shift contraction ρ2 , OS
+u=0 ρ f (M + u)
+Cauchy–Schwarz and null-space radical properties, a universal half-space splitting
+identity isolating 100% of any RP defect in the cross-plane interference 2⟨Θg− , W g+ ⟩,
+and exact preservation of strict RP under arbitrary (even non-symmetric and iterated)
+purely spatial smearing on finite space-time cylinders.
+2. Exact Breakdown of Strict RP under Time-Crossing Heat-Kernel Flow: for the symmetric,
+doubly stochastic, Θ-commuting 1D Neumann heat-kernel step Gτ , we prove the exact
+single-spillover quadratic identity ⟨Θg, Kρ g⟩ = ρA2 + 2AB + ρB 2 and a universal
+parametric breakdown theorem: for EVERY M ≥ 2, 0 < ρ < 1, and 0 < τ ≤ 1/2, an
+explicit two-site observable supported on {M, M +1} ⊂ H+ yields ⟨Θ(Gτ f ), Kρ (Gτ f )⟩ =
+−2(1 − ρ)τ 2 < 0 after a single step, refuting any naive assertion that Euclidean timecrossing flow preserves strict RP. We also prove universal ultralocal breakdown (−4τ 2 ),
+explicit integer witnesses (9/8 → −25/16, 0 → −1/4, and the R = 2 transition
++961/512 → −9/4), and single-step periodic-torus wrap-around breakdown at t =
+2M − 1.
+3. Quantitative Almost Reflection Positivity via Cosh-Tilted Chernoff and Gaussian Localization: exact finite-speed strict RP preservation for m < R (Neumann) and m ≤ d
+(repaired two-sided periodic torus buffer), an exact finite-volume Neumann superharmonic cosh-tilting eigen-inequality (Gτ Φλ )(x) ≤ M (λ, τ )Φλ (x) holding at every site
+including both boundaries, exact Schur-test ℓ2 cross-plane leakage control, the universal
+m
+−R
+algebraic Chernoff almost-RP bound ⟨Θ(Gm
+M (λ, τ )m ∥f ∥22 ,
+τ f ), W (Gτ f )⟩ ≥ −4CW λ
+its ballistic λ = 2 specialization, and a transcendental-free Gaussian-exponent dyadic
+decay theorem ≥ −4CW 2−b ∥f ∥22 whenever br ≤ R, m ≤ bs, and 18sτ ≤ r2 .
+4. Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions: exact coercivε+εT
+ity survival (ε < µ), symmetric two-sided Rayleigh distortion bounds γmin − γmin
+≤
+µ−ε
+γε+εT
+Rε (v) ≤ γ + µ−ε , the sharp gap-survival threshold ε + εT < (1 − γ)µ, parametric
+
+1
+
+tachyonic gap-closing witnesses (ε < µ yet Rε > 1), parametric negative-norm ghost
+modes (ε > µ), and unconditional OS Cauchy–Schwarz failure under any ghost mode.
+5. Formal Adjudication of All Version 1 Defects (B–G): machine-checked proofs of
+every structural obstruction documented in the Version 1 retraction audit—stationary
+gauge modes, correlated two-spin variance failure vs. exact product Efron–Stein
+bounds, commuting-semigroup isometry and 3-4-5 non-symmetric rotation vs. reflectionintertwining symmetry, periodic wrap-around vs. two-sided buffers, endpoint-Jacobian
+failure vs. discrete path-integral Lipschitz bounds, and the finite-graph 1/N stationary
+floor.
+All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean 4.36.0
+(-DwarningAsError=true, 0 sorry, standard axioms only), mirrored 1:1 by an AST-audited
+zero-float SymPy/pytest verification suite (5/5 suites, 7/7 pytest -W error) in public MIT
+repository lluiseriksson/almost-reflection-positivity-flow-v2 (tag v1.0.0).
+
+1
+
+Introduction, Retraction Ledger, and Scope Boundary
+
+Osterwalder–Schrader reflection positivity (RP) [6, 7, 8, 10, 3] is the foundational positivity axiom
+enabling the reconstruction of a physical Hilbert space and positive self-adjoint Hamiltonian
+from Euclidean correlation functions on a lattice. On the other hand, Lüscher’s gradient flow
+[4] smears gauge fields isotropically in all four Euclidean spacetime directions via a parabolic
+diffusion equation. Because isotropic gradient flow diffuses observables across the Euclidean time
+reflection hyperplane, a fundamental structural tension arises:
+Purely spatial smearing within fixed time slices preserves strict reflection positivity
+identically; isotropic (time-crossing) diffusion breaks strict reflection positivity in a
+single step for observables adjacent to the reflection plane, leaving only a quantitative
+“almost reflection positivity” whose negative defect is exponentially suppressed once
+√
+observables are separated from the reflection plane by a buffer R ≫ mτ .
+The archived Version 1 of Record ARR-2026-6GVNY9YDSY8V9B86 (February 2026) attempted
+to prove quantitative almost reflection positivity directly for nonlinear four-dimensional SU(Nc )
+Wilson-flowed observables in a conjectured continuum limit state ωLt , and to deduce full
+Osterwalder–Schrader reconstruction (a separable Hilbert space and positive self-adjoint Hamiltonian H ≥ 0). A rigorous self-audit conducted in July 2026 retracted Version 1’s principal results
+(Proposition 3.8, Theorem 4.4, Proposition 5.3) and identified seven distinct mathematical defects
+(labeled A–G):
+• Defect A (Unconstructed limit state): The continuum state ωLt depended on a
+companion Wilson-flow linearization theorem that had itself been retracted due to undamped
+gauge directions.
+• Defect B (Lemma 3.1 gauge-mode obstruction): Pointwise heat-kernel domination of
+the unfixed Wilson-flow Jacobian is refuted by stationary vertex gauge variations supported
+on 2d incident links whenever |E| > 2d.
+• Defect C (Lemma A.1 false for correlated measures): The martingale-increment
+P
+variance bound Varµ (Φ) ≤ 14 e osce (Φ)2 holds for product measures [2, 5] but fails for interacting (correlated) measures, as shown by a two-spin maximally correlated counterexample
+(Var = 1 > 12 ).
+• Defect D (Theorem 5.1 false as stated): Assuming commutation Θ ◦ ατ = ατ ◦ Θ
+together with state invariance ω ◦ ατ = ω produces an isometry (zero decay, possibly nonsymmetric unitary rotation), not a self-adjoint contraction e−τ H ; OS symmetry requires
+the reflection intertwining relation Θ ◦ ατ = α−τ ◦ Θ.
+2
+
+• Defect E (Lemma 3.3 false on the periodic torus): On a periodic temporal torus Z2M ,
+a one-sided support condition x0 > δ leaves the upper wrap-around boundary t = 2M −1 ∼ 0
+completely unprotected: adjacent links wrap across the cut at graph distance 1.
+• Defect F (Lemma 3.5 endpoint-derivative error): Bounding a nonlinear map’s
+oscillation by its Jacobian at a single endpoint rather than uniformly/integrated along a
+path fails already for Φ(x) = x2 at x = 0.
+• Defect G (Lemma 3.1 missing stationary heat-kernel floor): Every finite-graph
+P
+heat kernel satisfies y pτ (x, y) = 1, forcing maxy pτ (x, y) ≥ 1/|V | at all flow times τ ≥ 0.
+
+1.1
+
+Explicit Retraction and Version 2 Reconstruction
+
+This Version 2 is a complete, self-contained mathematical reconstruction that separates what is
+retracted from what is formally proved:
+• Zero Continuum or Millennium Claims: No unconditional four-dimensional continuum
+Yang–Mills existence theorem, no nonlinear SU(Nc ) Wilson-flow Jacobian bound, no infinitevolume thermodynamic limit, and no Millennium mass-gap theorem is claimed or proved
+here.
+• Complete Formalization of the Finite-Lattice Linear/Kernel Theory: Over an
+arbitrary linearly ordered field K, we prove from first principles the exact algebraic theory
+of finite-lattice RP, exact preservation under purely spatial smearing, exact single-step
+breakdown under time-crossing heat-kernel diffusion, finite-volume cosh-tilted Chernoff and
+Gaussian-exponent 2−b almost-RP bounds, sharp finite-volume spectral-gap distortion and
+ghost/tachyonic obstructions, and machine-checked formalizations of Defects B–G together
+with their repaired finite-lattice counterparts (Table 1).
+
+2
+
+Finite-Lattice OS Reflection Positivity Algebra and SpatialFlow Preservation
+
+Throughout this paper, K denotes an arbitrary linearly ordered field (formalized in core Lean 4.36.0
+via Lean.Grind.Field, Std.IsLinearOrder, Std.LawfulOrderLT, and Lean.Grind.OrderedRing,
+with zero Mathlib dependencies). For any n ∈ N and f, g : Fin(n) → K, we write ⟨f, g⟩ :=
+Pn−1
+2
+i=0 f (i)g(i) and ∥f ∥2 := ⟨f, f ⟩.
+
+2.1
+
+Algebraic Cauchy–Schwarz and Schur’s Test over K
+
+To bound cross-plane bilinear forms without invoking square roots or real analysis, we mechanize
+finite-dimensional Cauchy–Schwarz and Schur’s test [9] purely algebraically over K.
+Theorem 2.1 (Cauchy–Schwarz and Exact Algebraic Schur Test). ( Lean 4: ca uc hy _s ch
+wa rz _N , sc hu r_ te st _l 2 , sc hu r_ bi li ne ar _s q_ bo un d .) For any f, g : Fin(n) → K,
+⟨f, g⟩2 ≤ ∥f ∥22 ∥g∥22 . Moreover, for any matrix A : Fin(m) × Fin(n) → K and r, c ≥ 0 satisfying
+Pn−1
+Pm−1
+j=0 |Ai,j | ≤ r for all i and
+i=0 |Ai,j | ≤ c for all j,
+∥Af ∥22 ≤ rc ∥f ∥22 ,
+
+⟨u, Av⟩2 ≤ (rc) ∥u∥22 ∥v∥22 .
+
+(1)
+
+Proof sketch. Cauchy–Schwarz follows by expanding ∥f + tg∥22 ≥ 0 at t = −⟨f, g⟩/∥g∥22 (with the
+degenerate case ∥g∥22 = 0 forcing g ≡ 0). For (1), the square-root-free weighted Cauchy–Schwarz
+identity
+X
+j
+
+X
+
+|Ai,j |
+
+j
+
+
+
+|Ai,j |fj2 −
+
+X
+
+2
+
+|Ai,j ||fj |
+
+j
+
+3
+
+=
+
+1X
+|Ai,j | |Ai,ℓ | (|fj | − |fℓ |)2 ≥ 0
+2 j,ℓ
+
+Table
+1:
+Retraction,
+Scope,
+and
+Formalization
+Boundary
+Ledger
+for
+ARR-2026-6GVNY9YDSY8V9B86 Version 2. Every proved Version 2 statement maps 1:1 to
+a standalone zero-Mathlib Lean 4.36.0 declaration in namespace AlmostRPFlow (85 audited
+theorems, 0 sorry, standard axioms only) and an AST-audited zero-float SymPy/pytest suite.
+Version 1 Item /
+Version 2 Pillar
+
+Exact Mathematical Status in
+Version 2
+
+Lean 4.36.0 / SymPy
+Artifact
+
+Epistemic
+Tier
+
+v1 Continuum state
+t
+ωL
+, Prop. 3.8,
+Thm. 4.4, Prop. 5.3
+
+RETRACTED. Continuum 4D
+SU(Nc ) Wilson-flow limit and OS
+reconstruction are NOT proved or
+claimed here (Defect A).
+
+Explicitly retracted;
+fenced off in Section 1
+
+Retracted /
+Out of Scope
+
+v1 Defs. 2.2–2.7,
+Thm. 4.1 (lattice
+RP)
+
+Reconstructed cleanly on finite chains
+Fin(2M ) and cylinders
+Fin(2M ) × Fin(S) over ordered field K.
+
+ReflectionPositivi
+tyAlgebra (29 thms) /
+
+Proved (Lean 4
++ SymPy)
+
+Purely spatial
+smearing RP
+preservation
+
+Proved: arbitrary (even non-symmetric)
+and m-step iterated spatial operators
+preserve strict RP identically on finite
+cylinders.
+
+spatialSmearIter_p
+reserves_strict_rp,
+cylinder_tensor_ke
+rnel_rp / Suite 1
+
+Proved (Lean 4
++ SymPy)
+
+Time-crossing flow
+RP breakdown
+
+Proved: exact single-spillover identity
+ρA2 + 2AB + ρB 2 , universal breakdown
+−2(1 − ρ)τ 2 < 0 for all
+M ≥ 2, 0 < ρ < 1, 0 < τ ≤ 1/2,
+ultralocal −4τ 2 , periodic wrap and
+R = 2 witnesses.
+
+TimeCrossingBreakd
+own (16 thms) / Suite 2
+
+Proved (Lean 4
++ SymPy)
+
+Almost-RP and
+Gaussian localization
+bounds
+
+Proved: finite-speed strict RP (m < R,
+periodic m ≤ d), exact finite-volume
+cosh-Chernoff bound, ballistic λ = 2,
+and Gaussian dyadic decay 2−b
+(18sτ ≤ r2 ).
+
+DiscreteHeatKernel
+Localization (18
+
+Proved (Lean 4
++ SymPy)
+
+Spectral-gap
+distortion and
+ghost/tachyonic
+modes
+
+Proved: coercivity survival (ε < µ),
+symmetric two-sided Rayleigh distortion
+bounds, sharp gap threshold
+ε + εT < (1 − γ)µ, tachyonic and ghost
+witnesses, OS CS failure.
+
+SpectralGapAndGhos
+tObstructions (10
+
+v1 Defects B, C, D,
+E, F, G and repairs
+
+All 6 Version 1 defects formally refuted
+with explicit witnesses AND paired with
+their exact repaired finite-lattice
+theorems.
+
+VersionOneDefectAu
+dit (12 thms) / Suite 5
+
+4
+
+Suite 1
+
+thms) / Suite 3
+
+Proved (Lean 4
++ SymPy)
+
+thms) / Suite 4
+
+Proved (Lean 4
++ SymPy)
+
+yields (Af )2i ≤ r j |Ai,j |fj2 ; summing over i and exchanging the finite sums gives ∥Af ∥22 ≤ rc∥f ∥22 .
+Combining with Cauchy–Schwarz gives the bilinear bound.
+P
+
+2.2
+
+Reflection Involutions, Cross-Plane Characterization, and Exact Kernels
+
+Definition 2.2 (Link-Plane and Site-Plane Reflections). On a finite Euclidean time chain Fin(2M )
+(M ≥ 1), the link-plane reflection Θ : Fin(2M ) → Fin(2M ) is Θ(t) := 2M − 1 − t, separating
+the negative half-space H− = {t < M } from the positive half-space H+ = {t ≥ M } across the
+half-integer hyperplane t = M − 21 . The site-plane reflection on Fin(2M + 1) is Θsite (t) := 2M − t.
+We define (Θf )(t) := f (Θ(t)), the half-space support class F+ := {f : f (t) = 0 ∀t < M }, and the
+Osterwalder–Schrader bilinear form
+⟨f, g⟩Θ,W := ⟨Θf, W g⟩ =
+
+2M
+−1 2M
+−1
+X
+X
+i=0
+
+f (Θi)Wi,j g(j).
+
+j=0
+
+A kernel W is strictly reflection positive (RP) on H+ if ⟨f, f ⟩Θ,W ≥ 0 for all f supported in H+ .
+Theorem 2.3 (Reflection Involution, Block Characterization, and Factorized Transfer RP).
+( Lean 4: li nk Re fl ec t_ in vo l , li nk Re fl ec t_ no _f ix ed , os Fo rm _s ym m , os Fo rm _r p_ if f_
+cr os s_ bl oc k_ ps d , os Fo rm _f ac to ri ze d_ tr an sf er _r p .)
+1. Θ ◦ Θ = id, Θ has zero fixed points (Θ(t) ̸= t), swaps half-spaces (Θ(t) < M ⇐⇒ t ≥ M ),
+and preserves finite sums and ℓ2 norms (∥Θf ∥22 = ∥f ∥22 ). By contrast, Θsite has the unique
+fixed plane t = M (si te Re fl ec t_ fi xe d_ if f ).
+2. If W is symmetric (Wi,j = Wj,i ) and Θ-invariant (WΘi,Θj = Wi,j ), then ⟨f, g⟩Θ,W =
+⟨g, f ⟩Θ,W and ⟨Θf, Θf ⟩Θ,W = ⟨f, f ⟩Θ,W .
+3. For any f, g supported in H+ , letting pos(u) := M + u (u ∈ Fin(M )),
+⟨f, g⟩Θ,W =
+
+M
+−1 M
+−1
+X
+X
+
+f (pos(u)) WΘ(pos(u)), pos(v) g(pos(v)).
+
+u=0 v=0
+
+Hence W is strictly RP on H+ if and only if the M × M cross-plane block Bu,v :=
+WΘ(pos(u)),pos(v) is positive semidefinite.
+4. In particular, if Bu,v =
+
+k=0 λk ϕk (u)ϕk (v) with λk ≥ 0, then W is strictly RP on H+ .
+
+PR−1
+
+Theorem 2.4 (Massive Propagator RP, Ultralocal RP, OS Cauchy–Schwarz, and Contraction).
+( Lean 4: ex pK er ne l_ os Fo rm _e q , ex pK er ne l_ st ri ct _r p , ul tr al oc al Ke rn el _s tr ic t_ rp ,
+os _c au ch y_ sc hw ar z , os _n ul l_ sp ac e_ id ea l , ex pK er ne l_ ti me Sh if t_ co nt ra ct io n .)
+1. For the 1D massive Euclidean lattice propagator Kρ (x, y) := ρ|x−y| (ρ ≥ 0) and every f
+supported in H+ ,
+⟨Θf, Kρ f ⟩ = ρ
+
+M
+−1
+X
+
+!2
+
+ρu f (M + u)
+
+≥ 0.
+
+(2)
+
+u=0
+
+Moreover, if 0 ≤ ρ ≤ 1 and f (2M − 1) = 0, the inward positive-time shift (S+ f )(t) =
+f (t − 1)1t>M satisfies ⟨Θ(S+ f ), Kρ (S+ f )⟩ = ρ2 ⟨Θf, Kρ f ⟩ ≤ ⟨Θf, Kρ f ⟩.
+2. The ultralocal (white-noise) kernel Ix,y = δx,y satisfies ⟨Θf, If ⟩ = 0 ≥ 0 identically on H+ .
+3. For any symmetric Θ-invariant RP kernel W and f, g supported in H+ , the OS Cauchy–
+Schwarz inequality ⟨f, g⟩2Θ,W ≤ ⟨f, f ⟩Θ,W ⟨g, g⟩Θ,W holds, and the OS null vectors form a
+radical (⟨f, f ⟩Θ,W = 0 =⇒ ⟨f, g⟩Θ,W = 0).
+5
+
+2.3
+
+Universal Half-Space Splitting and Exact Preservation under Purely
+Spatial Smearing
+
+Theorem 2.5 (Universal Half-Space Splitting Identity). ( Lean 4: os Fo rm _h al fs pa ce _s pl it
+ti ng , os Fo rm _h al fs pa ce _l ow er _b ou nd .) Let W be any symmetric Θ-invariant RP kernel on
+Fin(2M ). For ANY function g : Fin(2M ) → K (not necessarily supported in H+ ), decompose
+g = g+ + g− where g+ := 1{t≥M } g and g− := 1{t<M } g. Then
+⟨Θg, W g⟩ = ⟨Θg+ , W g+ ⟩ + ⟨Θg− , W g− ⟩ +2⟨Θg− , W g+ ⟩ ≥ 2⟨Θg− , W g+ ⟩.
+|
+
+{z
+
+≥0
+
+}
+
+|
+
+{z
+
+(3)
+
+}
+
+≥0
+
+Proof. Bilinearity and symmetry of ⟨·, ·⟩Θ,W give the equality. Since g+ and Θg− are both
+supported in H+ , strict RP and Θ-invariance (⟨Θg− , W g− ⟩ = ⟨Θ(Θg− ), W (Θg− )⟩ ≥ 0) ensure
+both diagonal terms are non-negative. Thus 100% of any RP violation arises from the cross-plane
+interference term 2⟨Θg− , W g+ ⟩.
+Now consider a finite space-time cylinder Λ = Fin(2M ) × Fin(S) with time reflection
+(Θcyl f )(t, s) := f (Θt, s) and cylinder OS form ⟨Θcyl f, W f ⟩cyl . A purely spatial smearing operator
+P
+′
+(Psp f )(t, s) := S−1
+s′ =0 As,s′ f (t, s ) acts strictly within fixed Euclidean time slices t = const.
+Theorem 2.6 (Exact Preservation of Strict RP under Purely Spatial Smearing). ( Lean 4:
+sp at ia lS me ar _c om mu te s_ th et a , sp at ia lS me ar _p re se rv es _h al fs pa ce , sp at ia lS me ar
+_p re se rv es _s tr ic t_ rp , sp at ia lS me ar It er _p re se rv es _s tr ic t_ rp , cy li nd er _t en so r_
+ke rn el _r p .)
+1. For any spatial operator A : Fin(S) × Fin(S) → K (not necessarily symmetric), Psp
+commutes identically with Θcyl and maps H+ into H+ .
+2. Consequently, for ANY strictly RP cylinder kernel W , ANY m ≥ 0, and ANY f supported
+m f preserves strict reflection positivity
+in H+ , the m-step iterated spatial smearing Psp
+identically:
+m
+m
+⟨Θcyl (Psp
+f ), W (Psp
+f )⟩cyl ≥ 0.
+3. Moreover, if WT is strictly RP on Fin(2M ) and WS (s1 , s2 ) = R−1
+k=0 µk ψk (s1 )ψk (s2 ) (µk ≥
+0) is positive semidefinite on Fin(S), then the tensor kernel WT ⊗ WS is strictly RP on the
+cylinder Λ.
+P
+
+3
+
+Exact Breakdown of Strict Reflection Positivity under TimeCrossing Heat-Kernel Flow
+
+We now show that adding diffusion in the Euclidean time direction fundamentally alters Theorem 2.6: even though discrete Euclidean-time heat flow commutes with Θ, it violates half-space
+invariance and destroys strict reflection positivity in a single step.
+Definition 3.1 (Discrete Euclidean-Time Heat-Kernel Operators). For M ≥ 1 and diffusion
+parameter 0 ≤ τ ≤ 1/2, the 1D Neumann (reflecting-boundary) heat-kernel step Gτ = matVec(Pτ )
+on Fin(2M ) acts by
+
+
+
+(1 − τ )f (0) + τ f (1),
+
+t = 0,
+(Gτ f )(t) = τ f (t − 1) + (1 − 2τ )f (t) + τ f (t + 1), 0 < t < 2M − 1,
+
+
+τ f (2M − 2) + (1 − τ )f (2M − 1),
+t = 2M − 1.
+On the periodic torus Z2M (M ≥ 2), the periodic heat-kernel step Gper
+τ uses (1 − 2τ )f (t) + τ f ((t −
+1) mod 2M ) + τ f ((t + 1) mod 2M ) at every site.
+6
+
+Proposition 3.2 (Structural Properties of Gτ ). ( Lean 4: he at Ma tN eu ma nn _s ym m , he at St ep Ne
+um an n_ co mm ut es _t he ta , he at Ma tN eu ma nn _r ow _s um , he at It er Ne um an n_ l2 _c on tr ac ti on ,
+he at St ep Ne um an n_ pr es er ve s_ su m .) For M ≥ 1 and 0 ≤ τ ≤ 1/2, Pτ is symmetric, Θinvariant, entrywise non-negative, and doubly stochastic (all row and column sums equal 1).
+P
+P
+Consequently, Gτ commutes identically with Θ, conserves total sum t (Gτ f )(t) = t f (t), and
+2
+2
+is an exact ℓ2 contraction: ∥Gm
+τ f ∥2 ≤ ∥f ∥2 for all m ≥ 0.
+Theorem 3.3 (Exact Single-Spillover Identity and Universal Parametric Breakdown). ( Lean 4:
+ex pK er ne l_ si ng le _s pi ll ov er _i de nt it y , si ng le _s pi ll ov er _n eg at iv e_ cr it er io n ,
+un iv er sa l_ ti me _c ro ss in g_ rp _b re ak do wn _e xp Ke rn el , un iv er sa l_ ti me _c ro ss in g_ rp
+_b re ak do wn _u lt ra lo ca l .)
+1. Exact Single-Spillover Identity: For any M ≥ 1, any ρ ∈ K, and any g : Fin(2M ) → K
+vanishing for t < M − 1 (which holds automatically for g = Gτ f whenever f ∈ H+ ), setting
+P −1 u
+B := g(M − 1) and A := M
+u=0 ρ g(M + u),
+⟨Θg, Kρ g⟩ = ρA2 + 2AB + ρB 2 .
+
+(4)
+
+2. Universal Parametric Breakdown for Kρ : For EVERY M ≥ 2, EVERY 0 < ρ < 1, and
+EVERY 0 < τ ≤ 1/2, define D2 := τ + ρ(1 − τ ) (if M = 2) or D≥3 := τ + ρ(1 − 2τ ) + ρ2 τ
+(if M ≥ 3), and set c := (1 − τ + ρτ )/DM . Then the two-site observable f ∈ H+ with
+f (M ) = 1, f (M + 1) = −c, and f (t) = 0 otherwise satisfies B = τ , A = −τ , ⟨Θf, Kρ f ⟩ ≥ 0
+before flow, and
+⟨Θ(Gτ f ), Kρ (Gτ f )⟩ = −2(1 − ρ)τ 2 < 0
+(5)
+after ONE single time-crossing heat-kernel step!
+3. Universal Breakdown for the Ultralocal Kernel I: For EVERY M ≥ 2 and EVERY
+0 < τ ≤ 1/2, the two-site observable f (M ) = 1, f (M + 1) = −τ −1 satisfies ⟨Θf, If ⟩ = 0
+before flow and ⟨Θ(Gτ f ), I(Gτ f )⟩ = −4τ 2 < 0 after one step.
+Remark 3.4 (Exact Rational Witnesses and Flowed Gram Eigenvalues). Concrete integer/rational witnesses formalized in Lean 4.36.0 and independently cross-checked in exact SymPy
+arithmetic (Figure 1) sharpen Theorem 3.3:
+• Massive propagator (M = 2, ρ = 12 , τ = 14 ): For f = (0, 0, 5, −7), ⟨Θf, K1/2 f ⟩ = 98 > 0,
+whereas ⟨Θ(G1/4 f ), K1/2 (G1/4 f )⟩ = − 25
+16 < 0 (witness_expKernel_M2_concrete). Moreover,
+the 2 × 2 flowed OS Gram matrix on H+ has exact rational trace 47
+64 and determinant
+75
+− 4096
+< 0, proving one strictly positive and one strictly negative eigenvalue.
+• Ultralocal kernel (M = 2, τ = 14 ): For f = (0, 0, 1, −4), ⟨Θf, If ⟩ = 0 transitions to
+⟨Θ(G1/4 f ), I(G1/4 f )⟩ = − 14 < 0 (witness_ultralocal_M2_integer).
+• Periodic-torus wrap-around (M = 3, τ = 14 ): For f = (0, 0, 0, 0, −4, 1) supported at distance
+2 from the central cut t = 2.5, one Neumann step preserves strict RP (= 0), whereas one
+periodic step wraps 5 → 0 and gives − 14 < 0 (witness_periodic_wrap_single_step_breakd
+own).
+• Multi-step R = 2 transition (M = 3, ρ = 12 , τ = 14 ): For f = (0, 0, 0, 0, 24, −37) supported
+at distance R = 2 from the cut, at m = 1 step (m < R) strict RP holds with exact
+9
+value + 961
+512 > 0, whereas at m = 2 steps (m = R) cross-plane spillover yields − 4 < 0
+(witness_multistep_R2_transition).
+
+7
+
+(a) Single-Step Time-Crossing Violation (f on {M, M + 1})
+OS quadratic form (spatial scaled ×10−1)
+
+(b) Exact Spatial RP Preservation vs. Time-Crossing Breakdown
+
+0.0
+
+⟨Θ(Gτf), Kρ(Gτf)⟩
+
+−0.1
+
+−0.2
+
+−0.3
+
+ρ = 1/4
+ρ = 1/2
+ρ = 3/4
+1
+Witness (τ = 14 , ρ = 12 ): − 16
+
+−0.4
+0.0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+Diffusion step τ ∈ [0, 1/2]
+
+2
+
+961
++ 512
+
++1.86
+
++1.00
+
+1
+
++0.75
+
++0.55
+
+0
+− 14
+
+−1
+
+−2
+− 94
+
+Spatial
+m=0
+
+Spatial
+m=1
+
+Spatial
+m=2
+
+Spatial
+m=3
+
+Time R = 2 Time R = 2 Per. Wrap
+m = 1 (<R) m = 2 (=R) m = 1
+
+Figure 1: Contrast between spatial and time-crossing diffusion. (a) Universal single-step violation
+⟨Θ(Gτ f ), Kρ (Gτ f )⟩ = −2(1 − ρ)τ 2 < 0 for two-site observables on {M, M + 1} across τ ∈ (0, 1/2]
+and ρ ∈ {1/4, 1/2, 3/4}. (b) Exact cylinder spatial smearing (6 × 4, m = 0, . . . , 3, scaled ×10−1 )
+9
+stays strictly positive, while time-crossing flow on R = 2 transitions from + 961
+512 (m = 1) to − 4
+1
+(m = 2), and periodic wrap-around breaks RP (− 4 ) in one step.
+
+4
+
+Quantitative Almost Reflection Positivity via Discrete HeatKernel Localization
+
+Having established that strict RP fails whenever time-crossing diffusion reaches the reflection
+plane, we now prove exact finite-volume localization bounds quantifying how fast the negative
+RP defect decays as the buffer distance R increases.
+Definition 4.1 (Buffered Support and Two-Sided Torus Buffer). For R ∈ N, f : Fin(2M ) → K
+is buffered at distance R (BufferedPlus) if f (x) = 0 whenever x + 1 < M + R (so R = 1 is H+ ,
+R = 2 is {M + 1, . . . , 2M − 1}, etc.). On the periodic torus Z2M , f has a two-sided buffer of
+width d (TwoSidedBuffered) if f (x) = 0 whenever x < M + d or x + d ≥ 2M .
+Theorem 4.2 (Finite Speed of Discrete Propagation). ( Lean 4: he at It er Ne um an n_ fi ni te _s
+pe ed _s tr ic t_ rp , he at It er Pe ri od ic _t wo _s id ed _s tr ic t_ rp .) Let W be any strictly RP
+kernel on Fin(2M ) and τ ∈ K.
+1. If M ≥ 1, f is buffered at distance R, and m < R, then Gm
+τ f remains supported in H+ and
+m f )⟩ ≥ 0.
+satisfies strict RP: ⟨Θ(Gm
+f
+),
+W
+(G
+τ
+τ
+2. On the periodic torus Z2M (M ≥ 2), if f satisfies the two-sided buffer condition of width d
+m
+and m ≤ d, then (Gper
+τ ) f remains supported in H+ and satisfies strict RP.
+For m ≥ R, leakage into H− occurs. To bound it purely algebraically on finite volume
+Fin(2M ) without infinite-lattice truncation errors, we introduce the Neumann-adapted cosh
+tilting function
+Φλ (x) := λ2M −1−x + λ−(2M −1−x)
+(λ > 1),
+together with the discrete lazy-walk moment generating factor M (λ, τ ) := 1 + τ (λ + λ−1 − 2) =
+2
+1 + τ (λ−1)
+≥ 1.
+λ
+Lemma 4.3 (Finite-Volume Neumann Superharmonic cosh-Tilting). ( Lean 4: he at St ep Ne
+um an n_ co sh Ti lt _l e , he at It er Ne um an n_ co sh Ti lt _l e , he at Po wM at Ne um an n_ cr os s_ pl
+an e_ ch er no ff , he at Po wM at Ne um an n_ ro w_ cr os s_ pl an e_ ch er no ff .) For every M ≥ 1,
+
+8
+
+λ > 1, 0 ≤ τ ≤ 1/2, and every site x ∈ Fin(2M )—including both reflecting boundaries x = 0 and
+x = 2M − 1—we have
+(Gτ Φλ )(x) ≤ M (λ, τ ) Φλ (x),
+
+m
+(Gm
+τ Φλ )(x) ≤ M (λ, τ ) Φλ (x)
+
+(∀m ≥ 0).
+
+Consequently, denoting the m-step transition matrix by Pτm , for every R ≥ 0, every j with
+M + R ≤ j + 1, and every i < M , both cross-plane column and row masses satisfy the exact
+finite-volume Chernoff bound [1]:
+X
+i<M
+
+(Pτm )i,j ≤ 2 λ−R M (λ, τ )m ,
+
+X
+
+(Pτm )i,j ≤ 2 λ−R M (λ, τ )m .
+
+(6)
+
+j≥M +R−1
+
+Proof sketch. At interior sites 0 < x < 2M − 1, both λ±(2M −1−x) are exact eigenfunctions of
+Gτ with eigenvalue M (λ, τ ). At x = 2M − 1, Φλ (2M − 1) = 2 and Φλ (2M − 2) = λ + λ−1 ,
+so (Gτ Φλ )(2M − 1) = 2 + τ (λ + λ−1 − 2) ≤ 2M (λ, τ ). At x = 0, monotonicity Φλ (1) ≤ Φλ (0)
+(since λk − λ−(k+1) ≥ 0 for λ > 1) yields (Gτ Φλ )(0) ≤ Φλ (0) ≤ M (λ, τ )Φλ (0). Iteration
+m
+M
+gives (Gm
+τ Φλ )(j) ≤ M (λ, τ ) Φλ (j). For i < M , Φλ (i) ≥ λ , while for j ≥ M + R − 1,
+M
+−R
+M
+Φλ (j) ≤ 2λ
+; dividing by λ yields the column bound in (6). Applying the reflected test
+function ΘΦλ (x) = λx + λ−x yields the symmetric row bound.
+Combining Lemma 4.3, Schur’s test (Theorem 2.1), the half-space splitting bound (Theorem 2.5), and the purely algebraic block-Bernoulli upper envelope (1 + u)s ≤ 2 (for 2su ≤ 1,
+powK_one_add_le_two), we obtain our main quantitative localization theorem.
+Theorem 4.4 (Quantitative Almost Reflection Positivity: Chernoff, Ballistic, and Gaussian
+Forms). ( Lean 4: he at It er Ne um an n_ le ak ag e_ l2 _c he rn of f , qu an ti ta ti ve _a lm os t_ rp _c
+he rn of f , qu an ti ta ti ve _a lm os t_ rp _b al li st ic _l am 2 , qu an ti ta ti ve _a lm os t_ rp _g au ss
+ia n_ dy ad ic .) Let M ≥ 1, 0 ≤ τ ≤ 1/2, and let W be any symmetric Θ-invariant RP kernel on
+P
+Fin(2M ) with Schur norm maxi j |Wi,j | ≤ CW . For any observable f buffered at distance R
+from H− and any m ≥ 0:
+1. Universal Algebraic Chernoff Bound: For every tilting parameter λ > 1,
+m
+−R
+⟨Θ(Gm
+τ f ), W (Gτ f )⟩ ≥ −4 CW λ
+
+(λ − 1)2
+1+τ
+λ
+
+!m
+
+∥f ∥22 .
+
+(7)
+
+2. Ballistic / Large-Deviation Specialization (λ = 2):
+m
+−R
+⟨Θ(Gm
+τ f ), W (Gτ f )⟩ ≥ −4 CW 2
+
+
+
+τ
+1+
+2
+
+m
+
+∥f ∥22 .
+
+3. Transcendental-Free Gaussian-Exponent Dyadic Decay (2−b ): For any integers b, r, s ∈ N
+with r ≥ 1, br ≤ R, m ≤ bs, and Gaussian-regime scaling 18sτ ≤ r2 (equivalently
+R2 /(mτ ) ≥ 18b), setting λ := 1 + 3/r yields λ−R M (λ, τ )m ≤ 2−b , and hence
+m
+−b
+⟨Θ(Gm
+∥f ∥22 .
+τ f ), W (Gτ f )⟩ ≥ −4 CW 2
+
+(8)
+
+Proof sketch. Restricting Pτm to the cross-plane block Bi,j = (Pτm )i,j 1i<M, j≥M +R−1 , Lemma 4.3
+bounds both row and column ℓ1 sums of B by ε := 2λ−R M (λ, τ )m , so Schur’s test gives
+2
+2
+2
+m
+2
+m
+2
+2
+∥(Gm
+τ f )− ∥2 ≤ ε ∥f ∥2 . Since ∥(Gτ f )+ ∥2 ≤ ∥Gτ f ∥2 ≤ ∥f ∥2 , Theorem 2.1 and Theorem 2.5 yield
+(7) without taking square roots (almost_rp_from_leakage_norm). For (8), Bernoulli’s inequality
+(3/r)2
+(bernoulli_ge) gives (1 + 3/r)r ≥ 4, while 2s · τ 1+3/r
+≤ 18sτ
+≤ 1 gives M (1 + 3/r, τ )s ≤ 2; each
+r2
+block therefore contributes factor ≤ 24 = 21 , and raising to the b-th power yields 2−b .
+9
+
+(a) Exact Cross-Plane Leakage (2M = 32, τ = 14 )
+
+101
+
+100
+
+100
+
+Cross-plane mass / upper bound
+
+max
+
+j≥M+R−1 i < M
+
+∑ Pi,mj (log scale)
+
+10−1
+10−2
+10−3
+10−4
+10−5
+10−6
+
+Exact leakage (m = 4)
+Exact leakage (m = 8)
+
+10−7
+
+10−1
+10−2
+10−3
+10−4
+10−5
+
+2
+
+4
+
+Exact cross-plane leakage (m = 8)
+Cosh-Chernoff min 2λ −RM(λ, τ)m
+
+10−6
+
+Exact leakage (m = 12)
+Exact leakage (m = 16)
+
+10−8
+
+(b) Proved Finite-Volume Chernoff Envelopes (m = 8, τ = 14 )
+
+λ>1
+
+Ballistic (λ = 2): 2 ⋅ 2−R(1 + τ/2)m
+Finite-speed horizon (R > m: exact 0)
+
+6
+
+8
+
+10
+
+12
+
+Buffer distance R from reflection hyperplane
+
+10−7
+
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+Buffer distance R
+
+Figure 2: Exact rational verification of discrete heat-kernel localization on 2M = 32 (τ = 1/4). (a)
+P
+m vs. buffer distance R for m ∈ {4, 8, 12, 16}.
+Exact cross-plane leakage mass maxj≥M +R−1 i<M Pi,j
+(b) Comparison at m = 8 between exact leakage mass, the optimized finite-volume cosh-Chernoff
+bound 2λ−R M (λ, τ )m , the ballistic λ = 2 envelope, and the exact finite-speed zero-leakage
+horizon R > m.
+
+5
+
+Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic
+Obstructions
+
+When an exact OS Gram matrix G0 ⪰ 0 and transfer quadratic form T0 on an excited subspace
+are replaced by almost-RP flowed counterparts Gε = G0 + E and TεT = T0 + ET satisfying
+|⟨v, Ev⟩| ≤ ε∥v∥22 and |⟨v, ET v⟩| ≤ εT ∥v∥22 , two distinct failure modes arise: gap closure (tachyonic
+instability) and negative-norm ghosts.
+Theorem 5.1 (Coercivity Survival and Symmetric Two-Sided Rayleigh Distortion). ( Lean 4:
+al mo st _r p_ co er ci vi ty _s ur vi va l , al mo st _r p_ ra yl ei gh _u pp er _d is to rt io n , al mo st
+_r p_ ra yl ei gh _l ow er _d is to rt io n , sp ec tr al _g ap _s ur vi va l_ th re sh ol d .) Fix a nonzero
+excited vector v (∥v∥22 > 0) with unperturbed OS coercivity ⟨v, G0 v⟩ ≥ µ∥v∥22 (µ > 0) and transfer
+bounds γmin ⟨v, G0 v⟩ ≤ ⟨v, T0 v⟩ ≤ γ⟨v, G0 v⟩ (0 ≤ γmin ≤ γ < 1). Suppose |⟨v, Ev⟩| ≤ ε∥v∥22 ,
+|⟨v, ET v⟩| ≤ εT ∥v∥22 , and ε < µ. Then:
+1. Positive-Definiteness Survival: ⟨v, Gε v⟩ ≥ (µ − ε)∥v∥22 > 0 (no negative-norm ghost at v).
+0 +ET )v⟩
+2. Symmetric Two-Sided Rayleigh Envelope: The perturbed transfer ratio Rε (v) := ⟨v,(T
+⟨v,(G0 +E)v⟩
+obeys
+γmin ε + εT
+γε + εT
+≤ Rε (v) ≤ γ +
+.
+(9)
+γmin −
+µ−ε
+µ−ε
+
+3. Sharp Gap-Survival Threshold: Whenever ε + εT < (1 − γ)µ, the physical mass gap survives
+strictly (Rε (v) < 1), with explicit lower bound
+1 − Rε (v) ≥
+
+(1 − γ)µ − (ε + εT )
+> 0.
+µ−ε
+
+Remark 5.2 (Subtlety Caught During Lean Formalization). A naive heuristic for the lower
+bound in (9) might expect denominator µ + ε (from upper-bounding G0 + E). During Lean 4
+mechanization, that stronger denominator proved false at γmin = 0, E = −ε, ET = −εT : for
+µ = 1/4, ε = 1/16, εT = 1/32, Rε = −1/6 < −1/10 = −εT /(µ + ε). The exact universal lower
+bound requires the symmetric denominator µ − ε on both sides of (9).
+10
+
+Theorem 5.3 (Sharpness: Parametric Tachyonic and Ghost Obstructions). ( Lean 4: gh os t_
+mo de _p ar am et ri c_ ob st ru ct io n , ga p_ cl os in g_ ta ch yo ni c_ ob st ru ct io n , os _c au ch y_ sc
+hw ar z_ fa il ur e_ un de r_ gh os t , co nc re te _t hr ee _r eg im e_ ra ti on al _w it ne ss .) Consider
+G0 = diag(1, µ), T0 = diag(1, γµ), E = diag(0, −ε), ET = diag(0, εT ) on K 2 , with vacuum
+u = (1, 0) and excited mode v = (0, 1):
+1. Tachyonic Gap Closure Before Ghosts: Even when 0 < ε < µ (so Gε ≻ 0 has no ghosts),
+T
+whenever ε + εT > (1 − γ)µ, the effective transfer ratio satisfies Rε (v) = γµ+ε
+µ−ε > 1,
+demonstrating that the threshold in Theorem 5.1(3) is exact and sharp.
+2. Negative-Norm Ghost Mode: Whenever ε > µ, ⟨v, Gε v⟩ = µ − ε < 0.
+3. Universal Failure of OS Cauchy–Schwarz: For ANY matrix G possessing a positive-norm
+vector u (⟨u, Gu⟩ > 0) and a negative-norm ghost v (⟨v, Gv⟩ < 0), we have ⟨u, Gu⟩⟨v, Gv⟩ <
+0 ≤ ⟨u, Gv⟩2 , breaking OS Cauchy–Schwarz unconditionally and obstructing OS Hilbertspace construction.
+1 1
+4. Concrete Rational Three-Regime Witness (µ = 14 , γ = 12 ): Safe (ε, εT ) = ( 16
+, 32 ) gives
+3
+5
+1 1
+3
+norm 16 > 0 and Rε = 6 < 1; tachyonic ( 16 , 8 ) keeps norm 16 > 0 yet yields Rε = 43 > 1;
+ghost ( 83 , 0) gives norm − 18 < 0 and violates OS Cauchy–Schwarz (Figure 3).
+
+(b) Two-Sided Rayleigh Envelope (γ = 12 , εT = 12 ε)
+
+(a) Three-Regime Spectral Phase Diagram (γ = 1/2)
+Safe: ε + εT < (1 − γ)μ (γeff < 1)
+
++ εT
+Upper bound γ + γε
+μ−ε
+
+Ghost: ε > μ (⟨v, Gεv⟩ < 0)
+
+0.8
+
+0.6
+
++ εT
+Lower bound γ − γε
+μ−ε
+
+Perturbed transfer ratio Rε(v)
+
+Normalized transfer defect εT/μ
+
+Proved two-sided distortion band
+
+2.0
+
+Tachyonic: ε < μ, ε + εT ≥ (1 − γ)μ
+
+Tachyonic (γeff = 43 )
+
+0.4
+
+0.2
+
+Ghost (− 18 < 0)
+
+1.5
+
+Gap-closure threshold Rε = 1
+Unperturbed physical γ = 1/2
+
+1.0
+
+0.5
+
+0.0
+
+−0.5
+
+Sharp threshold
+ε/μ = 1/3
+
+−1.0
+
+Safe (γeff = 56 )
+
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+1.2
+
+1.4
+
+1.6
+
+0.0
+
+Normalized Gram defect ε/μ
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+0.8
+
+Normalized Gram defect ε/μ
+
+Figure 3: Finite-volume spectral stability under almost reflection positivity (γ = 1/2). (a) Threeregime phase diagram in (ε/µ, εT /µ) showing the safe gap-preserving triangle ε + εT < (1 − γ)µ,
+the tachyonic gap-closing strip (ε < µ yet Rε ≥ 1), the negative-norm ghost half-plane (ε > µ),
+and the three exact rational witnesses. (b) Symmetric two-sided Rayleigh distortion envelope (9)
+along εT = ε/2, crossing Rε = 1 at the sharp threshold ε/µ = 1/3.
+
+6
+
+Formal Adjudication of All Version 1 Defects (B–G) and Repaired Counterparts
+
+To close the retraction audit of Version 1 with machine-checked precision, Module 5 (Versio
+nOneDefectAudit) formalizes every mathematical obstruction B–G alongside its exact repaired
+finite-lattice counterpart:
+Theorem 6.1 (Formal Resolution of Version 1 Defects B–G). ( Lean 4 module: Ve rs io nO ne De
+fe ct Au di t .) Over any linearly ordered field K:
+
+11
+
+1. Defect B (Gauge-Mode Stationarity Refutes v1 Lemma 3.1; defectB_gauge_mode_refut
+es_heat_domination): If k = 2d < N = |E| and each incident heat-kernel weight obeys
+P
+pi ≤ 1/N , then ki=1 pi ≤ k/N < 1, contradicting a stationary unit-norm vertex gauge
+P
+variation 1 ≤ ki=1 pi .
+2. Defect C (Correlated vs. Product Two-Spin Variance; defectC_correlated_twospin_refut
+es_lemmaA1, defectC_repaired_product_twospin_variance_bound): Under the maximally
+correlated measure µ(0, 0) = µ(1, 1) = 12 and Φ(s1 , s2 ) = s1 + s2 , Varµ (Φ) = 1 > 12 =
+1 2
+2
+4 (1 +1 ), refuting v1 Lemma A.1. Conversely, for ANY product measure (1−p, p)⊗(1−q, q)
+(0 ≤ p, q ≤ 1) and any Φ with coordinate oscillations ≤ c1 , c2 , the exact law of total variance
+yields Varµ1 ⊗µ2 (Φ) ≤ 14 (c21 + c22 ) [2].
+3. Defect D (Commuting Isometry vs. Reflection Intertwining; defectD_commuting_invari
+ance_forces_isometry, defectD_pythagorean_rotation_counterexample, defectD_repa
+ired_reflection_intertwining_symmetry): Any W -preserving operator A commuting
+with Θ is an exact OS isometry (⟨Θ(Af ), W (Af )⟩ =
+⟨Θf, W f ⟩, zero decay), exemplified
+
+4
+4
+by the Pythagorean orthogonal rotation U = 15 34 −4
+(U
+0,1 = − 5 ̸= 5 = U1,0 , refuting v1
+3
+Theorem 5.1). Conversely, under the true OS reflection intertwining relation Θ◦A = A−1 ◦Θ
+and ⟨A−1 u, W v⟩ = ⟨u, W (Av)⟩, A is strictly OS-symmetric: ⟨Θ(Af ), W g⟩ = ⟨Θf, W (Ag)⟩.
+4. Defect E (Periodic Wrap-Around vs. Two-Sided Buffer; defectE_periodic_torus_wrap_
+refutes_lemma33, defectE_repaired_two_sided_periodic_distance): On Z2M (M ≥ 2),
+x = 2M − 1 ∈ H+ and y = 0 ∈ H− are adjacent at periodic distance 1 despite linear
+separation |x − y| = 2M − 1 (refuting v1 Lemma 3.3). Conversely, inside the two-sided
+buffer M + d ≤ x < 2M − d, every y < M has true periodic distance ≥ d + 1.
+5. Defect F (Endpoint Jacobian vs. Path Integral; defectF_endpoint_jacobian_refutes_lemm
+a35, defectF_repaired_path_lipschitz_bound): For Φ(x) = x2 , |Φ′ (0)| · |1 − 0| = 0 < 1 =
+|Φ(1) − Φ(0)| (refuting v1 Lemma 3.5), whereas along any discrete path with uniform step
+P
+Lipschitz constant L, |Φ(xn ) − Φ(x0 )| ≤ L n−1
+k=0 |xk+1 − xk |.
+6. Defect G (Finite-Graph Stationary Floor; defectG_finite_graph_stationary_floor,
+defectG_heatPowMatNeumann_stationary_floor): Every probability row on N ≥ 1 vertices
+P
+( y py = 1) satisfies ∃y, py ≥ 1/N ; in particular, every row of Pτm on Fin(2M ) attains
+≥ (2M )−1 for all m ≥ 0.
+
+7
+
+Formal Verification, Zero-Float Reproducibility, and Limitations
+
+All artifacts are released under the MIT license in public repository https://github.com/lluis
+eriksson/almost-reflection-positivity-flow-v2 (tag v1.0.0) with deterministic GitHub
+Actions CI running:
+1. lake build on pinned leanprover/lean4:v4.36.0 with -DwarningAsError=true and
+zero external Lean dependencies;
+2. lakeenvleanlean/AuditAxioms.lean confirming 85 audited declarations in AlmostRPFlow
+and 0 forbidden axioms (sorryAx, ofReduceBool, trustCompiler);
+3. python3src/verify_zero_float.py and pytest-v-Werrortests/ verifying AST zero-float
+compliance (0 violations across src/ and tests/), exact symbolic/rational proofs across all
+five suites, and writing data/verification_summary.json.
+
+12
+
+Table 2: Complete 1:1 Verification Artifact Manifest for ARR-2026-6GVNY9YDSY8V9B86 Version 2
+(Lean 4.36.0 standalone zero-Mathlib + AST-audited zero-float SymPy/pytest).
+Lean 4.36.0 Module
+
+Audited Key Formalized Theorems
+
+ReflectionPositivityAlge
+bra
+
+29
+
+TimeCrossingBreakdown
+
+16
+
+DiscreteHeatKernelLocali
+zation
+
+18
+
+SpectralGapAndGhostObstr
+uctions
+
+10
+
+VersionOneDefectAudit
+
+12
+
+AuditAxioms (Total)
+
+85
+
+SymPy
+Mirror
+
+Cauchy–Schwarz, Schur test, Θ involutions,
+cross-plane RP char., Kρ and I RP, OS
+CS/radical, time-shift ρ2 , half-space splitting,
+spatial smearing and cylinder tensor RP
+Neumann Gτ
+symmetry/Θ-commutation/ℓ2 -contraction,
+single-spillover identity, universal −2(1 − ρ)τ 2
+and −4τ 2 breakdown,
+rational/periodic/R = 2 witnesses
+Finite-speed strict RP (m < R, periodic
+m ≤ d), Pτm symmetry, cosh-tilting
+superharmonic inequality,
+Chernoff/ballistic/Gaussian 2−b almost-RP
+Coercivity survival, symmetric two-sided
+Rayleigh bounds, sharp threshold
+ε + εT < (1 − γ)µ, tachyonic/ghost
+obstructions, OS CS failure
+Formal refutations and repairs of Version 1
+Defects B, C, D, E, F, and G
+
+Suite 1 (PASS)
+
+-DwarningAsError=true, 0 sorry, 0
+native_decide; axioms strictly in [propext,
+Classical.choice, Quot.sound]
+
+7/7 pytest -W
+error, 0 floats
+
+Suite 2 (PASS)
+
+Suite 3 (PASS)
+
+Suite 4 (PASS)
+
+Suite 5 (PASS)
+
+Explicit Limitations and Open Directions. This Version 2 intentionally restricts itself
+to finite-lattice linear and kernel-level reflection positivity, discrete linear heat-kernel diffusion,
+and finite-dimensional spectral perturbation theory. Establishing quantitative almost reflection
+positivity for nonlinear, gauge-covariant 4D SU(Nc ) Wilson flow (controlling the gauge-fixed
+DeTurck flow Jacobian uniformly in the lattice spacing a → 0 and volume L → ∞ under nonproduct interacting Wilson measures) remains a completely open analytical problem outside the
+scope of this finite-lattice reconstruction.
+
+References
+[1] Herman Chernoff. A measure of asymptotic efficiency for tests of a hypothesis based on the
+sum of observations. The Annals of Mathematical Statistics, 23(4):493–507, 1952.
+[2] Bradley Efron and Charles Stein. The jackknife estimate of variance. The Annals of Statistics,
+9(3):586–596, 1981.
+[3] James Glimm and Arthur Jaffe. Quantum Physics: A Functional Integral Point of View.
+Springer, New York, 2nd edition, 1987.
+[4] Martin Lüscher. Properties and uses of the Wilson flow in lattice QCD. Journal of High
+Energy Physics, 2010(8):071, 2010.
+[5] Colin McDiarmid. On the method of bounded differences. In Surveys in Combinatorics, 1989,
+volume 141 of London Mathematical Society Lecture Note Series, pages 148–188. Cambridge
+University Press, 1989.
+[6] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions. Communications in Mathematical Physics, 31(2):83–112, 1973.
+13
+
+[7] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions II.
+Communications in Mathematical Physics, 42(3):281–305, 1975.
+[8] Konrad Osterwalder and Erhard Seiler. Gauge field theories on a lattice. Annals of Physics,
+110(2):440–471, 1978.
+[9] Issai Schur. Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen
+Veränderlichen. Journal für die reine und angewandte Mathematik, 140:1–28, 1911.
+[10] Erhard Seiler. Gauge Theories as a Problem of Constructive Quantum Field Theory and
+Statistical Mechanics, volume 159 of Lecture Notes in Physics. Springer, Berlin, 1982.
+
+14
+
+
