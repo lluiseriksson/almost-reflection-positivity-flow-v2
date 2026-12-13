@@ -2,8 +2,8 @@
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
 **Record:** `ARR-2026-6GVNY9YDSY8V9B86` | **Version:** `v2` | **Date:** 2026-12-12  
-**Canonical PDF SHA-256:** `32539cede3e77318ce094656561a851e468f59d15c0f0c00b4d9a05adee0fde7`  
-**Repository:** https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2 (tag `v1.0.1`)
+**Canonical PDF SHA-256:** `5188ee41c961ea32e1f62032bf3934f86de6a0d51cc14d052be9e76ae42fa49e`  
+**Repository:** https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2 (tag `v1.0.2`)
 
 ## Summary
 

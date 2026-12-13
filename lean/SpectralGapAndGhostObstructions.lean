@@ -11,8 +11,8 @@ Standalone zero-Mathlib Lean 4.36.0 formalization over an arbitrary linearly ord
      `gamma_min - (gamma_min * eps + eps_T) / (mu - eps) <= R_eps(v) <= gamma + (gamma * eps + eps_T) / (mu - eps)`.
 3. Exact Sharp Gap-Survival Threshold: `R_eps(v) < 1` whenever `eps + eps_T < (1 - gamma) * mu`,
    with explicit surviving spectral gap lower bound `((1 - gamma) * mu - (eps + eps_T)) / (mu - eps) > 0`.
-4. Direct Gaussian-Localization Bridge (`gaussian_almost_rp_gap_survival_bridge`) connecting
-   Module 3's `2^{-b}` dyadic Gaussian localization error to Module 4's coercivity threshold.
+4. Direct Gaussian-Localization Floor Packaging (`gaussian_almost_rp_floor_bridge`) monotonically
+   packaging Module 3's `2^{-b}` dyadic Gaussian bound as `-delta * ||f||_2^2` whenever `4 * CW * 2^{-b} <= delta`.
 5. Explicit Parametric Ghost-Mode Obstruction (`eps > mu => ⟨v, G_eps v⟩ < 0`), Sharp Tachyonic
    Gap-Closing Obstruction (`eps < mu` yet `eps + eps_T >= (1 - gamma) * mu => R_eps(v) >= 1`),
    and Universal OS Cauchy-Schwarz Failure under any Ghost Mode.
@@ -234,11 +234,11 @@ theorem spectral_gap_survival_threshold {n : Nat}
     mul_pos_K (by grind) hme_inv_pos
   grind
 
-/-- Theorem 4.5: Gaussian-Localization Almost-RP Threshold Bridge.
-    Connecting Module 3's Gaussian dyadic bound directly to OS positivity survival:
-    if a buffered observable `f` satisfies unflowed coercivity `mu * ||f||^2 <= ⟨Theta f, W f⟩`
-    and the dyadic Gaussian depth `b` satisfies `4 * CW * 2^{-b} <= delta`, then the flowed OS
-    form obeys the exact floor `-delta * ||f||^2 <= ⟨Theta(G_tau^m f), W(G_tau^m f)⟩`. -/
+/-- Theorem 4.5: Gaussian-Localization Almost-RP Threshold Floor.
+    Monotonic packaging of Module 3's Gaussian dyadic bound: for any buffered observable `f`
+    satisfying the Gaussian-regime hypotheses and dyadic depth `4 * CW * 2^{-b} <= delta`,
+    the flowed OS form obeys the exact negative floor
+    `-delta * ||f||^2 <= ⟨Theta(G_tau^m f), W(G_tau^m f)⟩`. -/
 theorem gaussian_almost_rp_floor_bridge {M : Nat} (hM : 1 ≤ M)
     {W : Fin (2 * M) → Fin (2 * M) → K}
     (hsym : IsSymmetricKernel W) (hinv : IsThetaInvariant W) (hrp : IsReflectionPositive W)

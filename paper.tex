@@ -61,7 +61,7 @@ We present a complete, self-contained, and formally verified Version~2 reconstru
 \item \emph{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions:} exact coercivity survival ($\varepsilon < \mu$), symmetric two-sided Rayleigh distortion bounds $\gamma_{\min} - \frac{\gamma_{\min}\varepsilon+\varepsilon_T}{\mu-\varepsilon} \le R_\varepsilon(v) \le \gamma + \frac{\gamma\varepsilon+\varepsilon_T}{\mu-\varepsilon}$, the sharp gap-survival threshold $\varepsilon+\varepsilon_T < (1-\gamma)\mu$, parametric tachyonic gap-closing witnesses ($\varepsilon < \mu$ yet $R_\varepsilon > 1$), parametric negative-norm ghost modes ($\varepsilon > \mu$), and unconditional OS Cauchy--Schwarz failure under any ghost mode.
 \item \emph{Formal Adjudication of All Version~1 Defects (B--G):} machine-checked proofs of every structural obstruction documented in the Version~1 retraction audit---stationary gauge modes, correlated two-spin variance failure vs.\ exact two-spin product bounded-differences variance bounds, commuting-semigroup isometry and $3$-$4$-$5$ non-symmetric rotation vs.\ reflection-intertwining symmetry, periodic wrap-around vs.\ two-sided buffers, endpoint-Jacobian failure vs.\ discrete path-integral Lipschitz bounds, and the finite-graph $1/N$ stationary floor.
 \end{enumerate}
-All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest verification suite (5/5 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \nolinkurl{lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.1}).
+All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest verification suite (5/5 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \nolinkurl{lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.2}).
 \end{abstract}
 
 \section{Introduction, Retraction Ledger, and Scope Boundary}
@@ -350,7 +350,7 @@ Restricting $P_\tau^m$ to the cross-plane block $B_{i,j} = (P_\tau^m)_{i,j}\math
 \section{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions}
 \label{sec:spectral_gap}
 
-Section~\ref{sec:localization} bounds the one-sided negative cross-plane leakage of $G_\tau^m$ (bridged directly to coercivity survival in \leanid{gaussian_almost_rp_floor_bridge}). To analyze two-sided spectral distortion in full generality---including any $O(m\tau)$ interior $\calH_+$ diffusion of observables---we formulate an abstract finite-dimensional matrix-perturbation theorem: when an exact OS Gram matrix $G_0 \succeq 0$ and transfer quadratic form $T_0$ on an excited subspace are replaced by perturbed counterparts $G_\varepsilon = G_0 + E$ and $T_{\varepsilon_T} = T_0 + E_T$ satisfying $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$ and $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, two distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
+Section~\ref{sec:localization} bounds the one-sided negative cross-plane leakage of $G_\tau^m$ (monotonically packaged as the thresholded negative floor $-\delta\|f\|_2^2$ whenever $4 C_W 2^{-b} \le \delta$ in \leanid{gaussian_almost_rp_floor_bridge}, without controlling interior $O(m\tau)$ $\calH_+$ distortion). To analyze two-sided spectral distortion in full generality---including any $O(m\tau)$ interior $\calH_+$ diffusion of observables---we formulate an abstract finite-dimensional matrix-perturbation theorem: when an exact OS Gram matrix $G_0 \succeq 0$ and transfer quadratic form $T_0$ on an excited subspace are replaced by perturbed counterparts $G_\varepsilon = G_0 + E$ and $T_{\varepsilon_T} = T_0 + E_T$ satisfying $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$ and $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, two distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
 
 \begin{theorem}[Coercivity Survival and Symmetric Two-Sided Rayleigh Distortion]
 \label{thm:spectral_distortion}
@@ -437,7 +437,7 @@ Over any linearly ordered field $K$:
 \end{tabularx}
 \end{table}
 
-All artifacts are released under the MIT license in public repository \url{https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.1}) with deterministic GitHub Actions CI running:
+All artifacts are released under the MIT license in public repository \url{https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.2}) with deterministic GitHub Actions CI running:
 \begin{enumerate}
 \item \texttt{lake build} on pinned \texttt{leanprover/lean4:v4.36.0} with \texttt{-DwarningAsError=true} and zero external Lean dependencies;
 \item \texttt{lake env lean lean/AuditAxioms.lean} confirming 85 audited declarations in \leanid{AlmostRPFlow} and 0 forbidden axioms (\leanid{sorryAx}, \leanid{ofReduceBool}, \leanid{trustCompiler});

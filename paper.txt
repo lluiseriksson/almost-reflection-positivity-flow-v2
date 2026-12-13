@@ -67,7 +67,7 @@ endpoint-Jacobian failure vs. discrete path-integral Lipschitz bounds, and the f
 All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean 4.36.0
 (-DwarningAsError=true, 0 sorry, standard axioms only), mirrored 1:1 by an AST-audited
 zero-float SymPy/pytest verification suite (5/5 suites, 7/7 pytest -W error) in public MIT
-repository lluiseriksson/almost-reflection-positivity-flow-v2 (tag v1.0.1).
+repository lluiseriksson/almost-reflection-positivity-flow-v2 (tag v1.0.2).
 
 1
 
@@ -904,9 +904,10 @@ Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic
 Obstructions
 
 Section 4 bounds the one-sided negative cross-plane leakage of Gm
-τ (bridged directly to coercivity
-survival in gaussian_almost_rp_floor_bridge). To analyze two-sided spectral distortion in
-full generality—including any O(mτ ) interior H+ diffusion of observables—we formulate an
+τ (monotonically packaged as the
+thresholded negative floor −δ∥f ∥22 whenever 4CW 2−b ≤ δ in gaussian_almost_rp_floor_bridge,
+without controlling interior O(mτ ) H+ distortion). To analyze two-sided spectral distortion
+in full generality—including any O(mτ ) interior H+ diffusion of observables—we formulate an
 abstract finite-dimensional matrix-perturbation theorem: when an exact OS Gram matrix G0 ⪰ 0
 and transfer quadratic form T0 on an excited subspace are replaced by perturbed counterparts
 Gε = G0 + E and TεT = T0 + ET satisfying |⟨v, Ev⟩| ≤ ε∥v∥22 and |⟨v, ET v⟩| ≤ εT ∥v∥22 , two
@@ -922,8 +923,8 @@ bounds γmin ⟨v, G0 v⟩ ≤ ⟨v, T0 v⟩ ≤ γ⟨v, G0 v⟩ (0 ≤ γmin �
 2. Symmetric Two-Sided Rayleigh Envelope: The perturbed transfer ratio Rε (v) := ⟨v,(T
 ⟨v,(G0 +E)v⟩
 obeys
-γε + εT
 γmin ε + εT
+γε + εT
 γmin −
 ≤ Rε (v) ≤ γ +
 .
@@ -941,10 +942,10 @@ strictly (Rε (v) < 1), with explicit lower bound
 
 Remark 5.2 (Subtlety Caught During Lean Formalization). A naive heuristic for the lower
 bound in (9) might expect denominator µ + ε (from upper-bounding G0 + E). During Lean 4
-mechanization, that stronger denominator proved false at γmin = 0, E = −ε, ET = −εT : for
 10
 
-µ = 1/4, ε = 1/16, εT = 1/32, Rε = −1/6 < −1/10 = −εT /(µ + ε). The exact universal lower
+mechanization, that stronger denominator proved false at γmin = 0, E = −ε, ET = −εT : for
+µ = 1/4, ε = 1/16, εT = 1/32, Rε = −1/6 < −1/10 = −εT /(µ + ε). The exact universal lower
 bound requires the symmetric denominator µ − ε on both sides of (9).
 Theorem 5.3 (Sharpness: Parametric Tachyonic and Ghost Obstructions). ( Lean 4: gh os t_
 mo de _p ar am et ri c_ ob st ru ct io n , ga p_ cl os in g_ ta ch yo ni c_ ob st ru ct io n , os _c au ch y_ sc
@@ -961,8 +962,8 @@ demonstrating that the threshold in Theorem 5.1(3) is exact and sharp.
 vector u (⟨u, Gu⟩ > 0) and a negative-norm ghost v (⟨v, Gv⟩ < 0), we have ⟨u, Gu⟩⟨v, Gv⟩ <
 0 ≤ ⟨u, Gv⟩2 , breaking OS Cauchy–Schwarz unconditionally and obstructing OS Hilbertspace construction.
 1 1
-4. Concrete Rational Three-Regime Witness (µ = 14 , γ = 12 ): Safe (ε, εT ) = ( 16
 , 32 ) gives
+4. Concrete Rational Three-Regime Witness (µ = 14 , γ = 12 ): Safe (ε, εT ) = ( 16
 3
 5
 1 1
@@ -1079,16 +1080,17 @@ Formal Adjudication of All Version 1 Defects (B–G) and Repaired Counterparts
 To close the retraction audit of Version 1 with machine-checked precision, Module 5 (Versio
 nOneDefectAudit) formalizes every mathematical obstruction B–G alongside its exact repaired
 finite-lattice counterpart:
-Theorem 6.1 (Formal Resolution of Version 1 Defects B–G). ( Lean 4 module: Ve rs io nO ne De
-fe ct Au di t .) Over any linearly ordered field K:
+
 11
 
-1. Defect B (Gauge-Mode Stationarity Refutes v1 Lemma 3.1; defectB_gauge_mode_refut
+Theorem 6.1 (Formal Resolution of Version 1 Defects B–G). ( Lean 4 module: Ve rs io nO ne De
+fe ct Au di t .) Over any linearly ordered field K:
+1. Defect B (Gauge-Mode Stationarity Refutes v1 Lemma 3.1; defectB_gauge_mode_refut
 es_heat_domination): If k = 2d < N = |E| and each incident heat-kernel weight obeys
 P
 pi ≤ 1/N , then ki=1 pi ≤ k/N < 1, contradicting a stationary unit-norm vertex gauge
-P
-variation 1 ≤ ki=1 pi .
+Pk
+variation 1 ≤ i=1 pi .
 2. Defect C (Correlated vs. Product Two-Spin Variance; defectC_correlated_twospin_refut
 es_lemmaA1, defectC_repaired_product_twospin_variance_bound): Under the maximally
 correlated measure µ(0, 0) = µ(1, 1) = 12 and Φ(s1 , s2 ) = s1 + s2 , Varµ (Φ) = 1 > 12 =
@@ -1103,12 +1105,8 @@ ired_reflection_intertwining_symmetry): Any W -preserving operator A commuting
 with Θ is an exact OS isometry (⟨Θ(Af ), W (Af )⟩ =
 ⟨Θf, W f ⟩, zero decay), exemplified
 
-4
-4
-by the Pythagorean orthogonal rotation U = 15 34 −4
-(U
-0,1 = − 5 ̸= 5 = U1,0 , refuting v1
-3
+1 3 −4
+by the Pythagorean orthogonal rotation U = 5 4 3 (U0,1 = − 45 ̸= 45 = U1,0 , refuting v1
 Theorem 5.1). Conversely, under the true OS reflection intertwining relation Θ◦A = A−1 ◦Θ
 and ⟨A−1 u, W v⟩ = ⟨u, W (Av)⟩, A is strictly OS-symmetric: ⟨Θ(Af ), W g⟩ = ⟨Θf, W (Ag)⟩.
 4. Defect E (Periodic Wrap-Around vs. Two-Sided Buffer; defectE_periodic_torus_wrap_
@@ -1133,7 +1131,7 @@ P
 Formal Verification, Zero-Float Reproducibility, and Limitations
 
 All artifacts are released under the MIT license in public repository https://github.com/lluis
-eriksson/almost-reflection-positivity-flow-v2 (tag v1.0.1) with deterministic GitHub
+eriksson/almost-reflection-positivity-flow-v2 (tag v1.0.2) with deterministic GitHub
 Actions CI running:
 1. lake build on pinned leanprover/lean4:v4.36.0 with -DwarningAsError=true and
 zero external Lean dependencies;
@@ -1142,7 +1140,6 @@ Flow and 0 forbidden axioms (sorryAx, ofReduceBool, trustCompiler);
 3. python3 src/verify_zero_float.py and pytest -v -W error tests/ verifying AST
 zero-float compliance (0 violations across src/ and tests/), exact symbolic/rational proofs
 across all five suites, and writing data/verification_summary.json.
-
 12
 
 Table 2: Complete 1:1 Verification Artifact Manifest for ARR-2026-6GVNY9YDSY8V9B86 Version 2

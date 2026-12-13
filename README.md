@@ -2,7 +2,7 @@
 
 **Record:** `ARR-2026-6GVNY9YDSY8V9B86` (Version 2)  
 **Author:** Lluis Eriksson, Independent Researcher, Östersund, Sweden (`editor@airr.science`)  
-**Canonical Manuscript:** `paper.pdf` (14 pp., A4, SHA-256 `8ff209c37576078263fed3825b8f86e1cf79d4ab23fb338286458573f83da254`)
+**Canonical Manuscript:** `paper.pdf` (14 pp., A4, SHA-256 `5188ee41c961ea32e1f62032bf3934f86de6a0d51cc14d052be9e76ae42fa49e`)
 
 ## Scope & Explicit Retraction of Version 1
 
