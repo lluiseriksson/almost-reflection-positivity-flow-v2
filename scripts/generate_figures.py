@@ -88,7 +88,7 @@ def make_fig1(summary):
     ax2.set_xticklabels(labels, fontsize=7.8)
     ax2.set_ylabel(r"OS quadratic form (spatial scaled $\times 10^{-1}$)")
     ax2.set_title("(b) Exact Spatial RP Preservation vs. Time-Crossing Breakdown")
-    ax2.set_ylim(-2.85, 2.55)
+    ax2.set_ylim(-2.85, 2.75)
     ax2.grid(axis="y", alpha=0.25)
     annot_texts = [
         r"$+1.86$",
@@ -204,15 +204,16 @@ def make_fig3():
     ax1.scatter([0.25], [0.50], color="#92400e", s=55, zorder=6, edgecolor="white", linewidth=0.8)
     ax1.annotate(r"Tachyonic ($\gamma_{\mathrm{eff}}=\frac{4}{3}$)", (0.25, 0.50),
                  xytext=(0.31, 0.56), fontsize=7.8, fontweight="bold", color="#92400e")
-    ax1.scatter([1.50], [0.05], color="#991b1b", s=55, zorder=6, edgecolor="white", linewidth=0.8)
-    ax1.annotate(r"Ghost ($-\frac{1}{8}<0$)", (1.50, 0.05),
-                 xytext=(1.08, 0.16), fontsize=7.8, fontweight="bold", color="#991b1b")
+    ax1.scatter([1.50], [0.0], color="#991b1b", s=55, zorder=6, edgecolor="white", linewidth=0.8, clip_on=False)
+    ax1.annotate(r"Ghost ($-\frac{1}{8}<0$)", (1.50, 0.0),
+                 xytext=(1.04, 0.16), fontsize=7.8, fontweight="bold", color="#991b1b",
+                 arrowprops=dict(arrowstyle="->", color="#991b1b", lw=0.9, shrinkA=0, shrinkB=4))
 
     ax1.set_title(r"(a) Three-Regime Spectral Phase Diagram ($\gamma = 1/2$)")
     ax1.set_xlabel(r"Normalized Gram defect $\varepsilon / \mu$")
     ax1.set_ylabel(r"Normalized transfer defect $\varepsilon_T / \mu$")
     ax1.set_xlim(0.0, 1.65)
-    ax1.set_ylim(0.0, 0.98)
+    ax1.set_ylim(-0.04, 0.98)
     ax1.legend(loc="upper right", fontsize=7.2, frameon=True, framealpha=0.94)
 
     # Panel B: Two-sided Rayleigh distortion envelope vs eps/mu (with eps_T = eps / 2)

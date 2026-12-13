@@ -949,7 +949,7 @@ theorem powK_one_add_le_two {u : K} (hu : 0 ≤ u) (s : Nat) (hsu : 2 * natK s *
 /-- Theorem 3.11 (Headline): Exact Algebraic Gaussian-Exponent Dyadic Decay (`2^{-b}`!).
     For ANY block count `b >= 1`, spatial block `r >= 1`, step block `s >= 1`, with
       `b * r <= R`, `m <= b * s`, `0 <= tau <= 1/2`, and Gaussian-regime condition
-      `18 * s * tau <= r^2` (equivalently `R^2 / (m * tau) >= 18 * b`):
+      `18 * s * tau <= r^2` (implying `R^2 / (m * tau) >= 18 * b` when `m * tau > 0`):
     there exists an explicit rational tilt `lam = 1 + 3 / r > 1` such that
       `lam^{-R} * M(lam, tau)^m <= (1/2)^b`,
     and hence EVERY symmetric Theta-invariant RP kernel `W` satisfies the Gaussian Almost-RP bound:

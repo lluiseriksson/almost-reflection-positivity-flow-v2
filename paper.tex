@@ -59,9 +59,9 @@ We present a complete, self-contained, and formally verified Version~2 reconstru
 \item \emph{Exact Breakdown of Strict RP under Time-Crossing Heat-Kernel Flow:} for the symmetric, doubly stochastic, $\Theta$-commuting 1D Neumann heat-kernel step $G_\tau$, we prove the exact single-spillover quadratic identity $\langle \Theta g, K_\rho g\rangle = \rho A^2 + 2AB + \rho B^2$ and a universal parametric breakdown theorem: for EVERY $M \ge 2$, $0 < \rho < 1$, and $0 < \tau \le 1/2$, an explicit two-site observable supported on $\{M, M+1\} \subset \calH_+$ yields $\langle \Theta(G_\tau f), K_\rho(G_\tau f)\rangle = -2(1-\rho)\tau^2 < 0$ after a single step, refuting any naive assertion that Euclidean time-crossing flow preserves strict RP. We also prove universal ultralocal breakdown ($-4\tau^2$), explicit integer witnesses ($9/8 \to -25/16$, $0 \to -1/4$, and the $R=2$ transition $+961/512 \to -9/4$), and single-step periodic-torus wrap-around breakdown at $t=2M-1$.
 \item \emph{Quantitative Almost Reflection Positivity via Cosh-Tilted Chernoff and Gaussian Localization:} exact finite-speed strict RP preservation for $m < R$ (Neumann) and $m \le d$ (repaired two-sided periodic torus buffer), an exact finite-volume Neumann superharmonic $\cosh$-tilting eigen-inequality $(G_\tau \Phi_\lambda)(x) \le M(\lambda,\tau)\Phi_\lambda(x)$ holding at every site including both boundaries, exact Schur-test $\ell^2$ cross-plane leakage control, the universal algebraic Chernoff almost-RP bound $\langle \Theta(G_\tau^m f), W(G_\tau^m f)\rangle \ge -4 C_W \lambda^{-R} M(\lambda,\tau)^m \|f\|_2^2$, its ballistic $\lambda=2$ specialization, and a transcendental-free Gaussian-exponent dyadic decay theorem $\ge -4 C_W 2^{-b}\|f\|_2^2$ whenever $b r \le R$, $m \le b s$, and $18 s \tau \le r^2$.
 \item \emph{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions:} exact coercivity survival ($\varepsilon < \mu$), symmetric two-sided Rayleigh distortion bounds $\gamma_{\min} - \frac{\gamma_{\min}\varepsilon+\varepsilon_T}{\mu-\varepsilon} \le R_\varepsilon(v) \le \gamma + \frac{\gamma\varepsilon+\varepsilon_T}{\mu-\varepsilon}$, the sharp gap-survival threshold $\varepsilon+\varepsilon_T < (1-\gamma)\mu$, parametric tachyonic gap-closing witnesses ($\varepsilon < \mu$ yet $R_\varepsilon > 1$), parametric negative-norm ghost modes ($\varepsilon > \mu$), and unconditional OS Cauchy--Schwarz failure under any ghost mode.
-\item \emph{Formal Adjudication of All Version~1 Defects (B--G):} machine-checked proofs of every structural obstruction documented in the Version~1 retraction audit---stationary gauge modes, correlated two-spin variance failure vs.\ exact product Efron--Stein bounds, commuting-semigroup isometry and $3$-$4$-$5$ non-symmetric rotation vs.\ reflection-intertwining symmetry, periodic wrap-around vs.\ two-sided buffers, endpoint-Jacobian failure vs.\ discrete path-integral Lipschitz bounds, and the finite-graph $1/N$ stationary floor.
+\item \emph{Formal Adjudication of All Version~1 Defects (B--G):} machine-checked proofs of every structural obstruction documented in the Version~1 retraction audit---stationary gauge modes, correlated two-spin variance failure vs.\ exact two-spin product bounded-differences variance bounds, commuting-semigroup isometry and $3$-$4$-$5$ non-symmetric rotation vs.\ reflection-intertwining symmetry, periodic wrap-around vs.\ two-sided buffers, endpoint-Jacobian failure vs.\ discrete path-integral Lipschitz bounds, and the finite-graph $1/N$ stationary floor.
 \end{enumerate}
-All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest verification suite (5/5 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \nolinkurl{lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.0}).
+All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest verification suite (5/5 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \nolinkurl{lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.1}).
 \end{abstract}
 
 \section{Introduction, Retraction Ledger, and Scope Boundary}
@@ -256,7 +256,7 @@ after ONE single time-crossing heat-kernel step!
 \begin{remark}[Exact Rational Witnesses and Flowed Gram Eigenvalues]
 Concrete integer/rational witnesses formalized in Lean~4.36.0 and independently cross-checked in exact SymPy arithmetic (Figure~\ref{fig:fig1}) sharpen Theorem~\ref{thm:universal_breakdown}:
 \begin{itemize}
-\item \emph{Massive propagator ($M=2, \rho=\tfrac{1}{2}, \tau=\tfrac{1}{4}$):} For $f=(0,0,5,-7)$, $\langle \Theta f, K_{1/2} f\rangle = \tfrac{9}{8} > 0$, whereas $\langle \Theta(G_{1/4} f), K_{1/2}(G_{1/4} f)\rangle = -\tfrac{25}{16} < 0$ (\leanid{witness_expKernel_M2_concrete}). Moreover, the $2\times 2$ flowed OS Gram matrix on $\calH_+$ has exact rational trace $\tfrac{47}{64}$ and determinant $-\tfrac{75}{4096} < 0$, proving one strictly positive and one strictly negative eigenvalue.
+\item \emph{Massive propagator ($M=2, \rho=\tfrac{1}{2}, \tau=\tfrac{1}{4}$):} For $f=(0,0,5,-7)$, $\langle \Theta f, K_{1/2} f\rangle = \tfrac{9}{8} > 0$, whereas $\langle \Theta(G_{1/4} f), K_{1/2}(G_{1/4} f)\rangle = -\tfrac{25}{16} < 0$ (\leanid{witness_expKernel_M2_concrete}). Moreover, as independently verified in exact rational arithmetic in SymPy Suite~2, the $2\times 2$ flowed OS Gram matrix on $\calH_+$ has trace $\tfrac{47}{64}$ and determinant $-\tfrac{75}{4096} < 0$, proving one strictly positive and one strictly negative eigenvalue.
 \item \emph{Ultralocal kernel ($M=2, \tau=\tfrac{1}{4}$):} For $f=(0,0,1,-4)$, $\langle \Theta f, I f\rangle = 0$ transitions to $\langle \Theta(G_{1/4} f), I(G_{1/4} f)\rangle = -\tfrac{1}{4} < 0$ (\leanid{witness_ultralocal_M2_integer}).
 \item \emph{Periodic-torus wrap-around ($M=3, \tau=\tfrac{1}{4}$):} For $f=(0,0,0,0,-4,1)$ supported at distance $2$ from the central cut $t = 2.5$, one Neumann step preserves strict RP ($=0$), whereas one periodic step wraps $5 \to 0$ and gives $-\tfrac{1}{4} < 0$ (\leanid{witness_periodic_wrap_single_step_breakdown}).
 \item \emph{Multi-step $R=2$ transition ($M=3, \rho=\tfrac{1}{2}, \tau=\tfrac{1}{4}$):} For $f=(0,0,0,0,24,-37)$ supported at distance $R=2$ from the cut, at $m=1$ step ($m<R$) strict RP holds with exact value $+\tfrac{961}{512} > 0$, whereas at $m=2$ steps ($m=R$) cross-plane spillover yields $-\tfrac{9}{4} < 0$ (\leanid{witness_multistep_R2_transition}).
@@ -318,7 +318,7 @@ Combining Lemma~\ref{lem:cosh_chernoff}, Schur's test (Theorem~\ref{thm:schur}),
 \begin{theorem}[Quantitative Almost Reflection Positivity: Chernoff, Ballistic, and Gaussian Forms]
 \label{thm:almost_rp}
 (\emph{Lean~4:} \leanid{heatIterNeumann_leakage_l2_chernoff}, \leanid{quantitative_almost_rp_chernoff}, \leanid{quantitative_almost_rp_ballistic_lam2}, \leanid{quantitative_almost_rp_gaussian_dyadic}.)
-Let $M \ge 1$, $0 \le \tau \le 1/2$, and let $W$ be any symmetric $\Theta$-invariant RP kernel on $\mathrm{Fin}(2M)$ with Schur norm $\max_i \sum_j |W_{i,j}| \le C_W$. For any observable $f$ buffered at distance $R$ from $\calH_-$ and any $m \ge 0$:
+Let $M \ge 1$, $0 \le \tau \le 1/2$, and let $W$ be any symmetric $\Theta$-invariant RP kernel on $\mathrm{Fin}(2M)$ with symmetric Schur row/column norm $\max_i \sum_j |W_{i,j}| = \max_j \sum_i |W_{i,j}| \le C_W$. For any observable $f$ buffered at distance $R$ from $\calH_-$ and any $m \ge 0$:
 \begin{enumerate}
 \item \emph{Universal Algebraic Chernoff Bound:} For every tilting parameter $\lambda > 1$,
 \begin{equation}
@@ -329,7 +329,7 @@ Let $M \ge 1$, $0 \le \tau \le 1/2$, and let $W$ be any symmetric $\Theta$-invar
 \[
 \langle \Theta(G_\tau^m f), W(G_\tau^m f) \rangle \ge -4\, C_W \, 2^{-R}\left(1 + \frac{\tau}{2}\right)^m \|f\|_2^2.
 \]
-\item \emph{Transcendental-Free Gaussian-Exponent Dyadic Decay ($2^{-b}$):} For any integers $b, r, s \in \N$ with $r \ge 1$, $b r \le R$, $m \le b s$, and Gaussian-regime scaling $18 s \tau \le r^2$ (equivalently $R^2 / (m\tau) \ge 18 b$), setting $\lambda := 1 + 3/r$ yields $\lambda^{-R} M(\lambda,\tau)^m \le 2^{-b}$, and hence
+\item \emph{Transcendental-Free Gaussian-Exponent Dyadic Decay ($2^{-b}$):} For any integers $b, r, s \in \N$ with $r \ge 1$, $b r \le R$, $m \le b s$, and Gaussian-regime scaling $18 s \tau \le r^2$ (which implies $R^2 / (m\tau) \ge 18 b$ whenever $m\tau > 0$; integer divisibility governs exact block choices), setting $\lambda := 1 + 3/r$ yields $\lambda^{-R} M(\lambda,\tau)^m \le 2^{-b}$, and hence
 \begin{equation}
 \langle \Theta(G_\tau^m f), W(G_\tau^m f) \rangle \ge -4\, C_W \, 2^{-b} \, \|f\|_2^2.
 \label{eq:almost_rp_gaussian}
@@ -350,7 +350,7 @@ Restricting $P_\tau^m$ to the cross-plane block $B_{i,j} = (P_\tau^m)_{i,j}\math
 \section{Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic Obstructions}
 \label{sec:spectral_gap}
 
-When an exact OS Gram matrix $G_0 \succeq 0$ and transfer quadratic form $T_0$ on an excited subspace are replaced by almost-RP flowed counterparts $G_\varepsilon = G_0 + E$ and $T_{\varepsilon_T} = T_0 + E_T$ satisfying $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$ and $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, two distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
+Section~\ref{sec:localization} bounds the one-sided negative cross-plane leakage of $G_\tau^m$ (bridged directly to coercivity survival in \leanid{gaussian_almost_rp_floor_bridge}). To analyze two-sided spectral distortion in full generality---including any $O(m\tau)$ interior $\calH_+$ diffusion of observables---we formulate an abstract finite-dimensional matrix-perturbation theorem: when an exact OS Gram matrix $G_0 \succeq 0$ and transfer quadratic form $T_0$ on an excited subspace are replaced by perturbed counterparts $G_\varepsilon = G_0 + E$ and $T_{\varepsilon_T} = T_0 + E_T$ satisfying $|\langle v, E v\rangle| \le \varepsilon \|v\|_2^2$ and $|\langle v, E_T v\rangle| \le \varepsilon_T \|v\|_2^2$, two distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
 
 \begin{theorem}[Coercivity Survival and Symmetric Two-Sided Rayleigh Distortion]
 \label{thm:spectral_distortion}
@@ -437,11 +437,11 @@ Over any linearly ordered field $K$:
 \end{tabularx}
 \end{table}
 
-All artifacts are released under the MIT license in public repository \url{https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.0}) with deterministic GitHub Actions CI running:
+All artifacts are released under the MIT license in public repository \url{https://github.com/lluiseriksson/almost-reflection-positivity-flow-v2} (tag \texttt{v1.0.1}) with deterministic GitHub Actions CI running:
 \begin{enumerate}
 \item \texttt{lake build} on pinned \texttt{leanprover/lean4:v4.36.0} with \texttt{-DwarningAsError=true} and zero external Lean dependencies;
-\item \leanid{lake env lean lean/AuditAxioms.lean} confirming 85 audited declarations in \leanid{AlmostRPFlow} and 0 forbidden axioms (\leanid{sorryAx}, \leanid{ofReduceBool}, \leanid{trustCompiler});
-\item \leanid{python3 src/verify_zero_float.py} and \leanid{pytest -v -W error tests/} verifying AST zero-float compliance (0 violations across \leanid{src/} and \leanid{tests/}), exact symbolic/rational proofs across all five suites, and writing \leanid{data/verification_summary.json}.
+\item \texttt{lake env lean lean/AuditAxioms.lean} confirming 85 audited declarations in \leanid{AlmostRPFlow} and 0 forbidden axioms (\leanid{sorryAx}, \leanid{ofReduceBool}, \leanid{trustCompiler});
+\item \texttt{python3 src/verify\_zero\_float.py} and \texttt{pytest -v -W error tests/} verifying AST zero-float compliance (0 violations across \leanid{src/} and \leanid{tests/}), exact symbolic/rational proofs across all five suites, and writing \leanid{data/verification_summary.json}.
 \end{enumerate}
 
 \paragraph{Explicit Limitations and Open Directions.}

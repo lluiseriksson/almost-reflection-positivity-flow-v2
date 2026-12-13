@@ -59,16 +59,15 @@ Rε (v) ≤ γ + µ−ε , the sharp gap-survival threshold ε + εT < (1 − γ
 
 tachyonic gap-closing witnesses (ε < µ yet Rε > 1), parametric negative-norm ghost
 modes (ε > µ), and unconditional OS Cauchy–Schwarz failure under any ghost mode.
-5. Formal Adjudication of All Version 1 Defects (B–G): machine-checked proofs of
-every structural obstruction documented in the Version 1 retraction audit—stationary
-gauge modes, correlated two-spin variance failure vs. exact product Efron–Stein
-bounds, commuting-semigroup isometry and 3-4-5 non-symmetric rotation vs. reflectionintertwining symmetry, periodic wrap-around vs. two-sided buffers, endpoint-Jacobian
-failure vs. discrete path-integral Lipschitz bounds, and the finite-graph 1/N stationary
-floor.
+5. Formal Adjudication of All Version 1 Defects (B–G): machine-checked proofs of every structural obstruction documented in the Version 1 retraction audit—stationary
+gauge modes, correlated two-spin variance failure vs. exact two-spin product boundeddifferences variance bounds, commuting-semigroup isometry and 3-4-5 non-symmetric
+rotation vs. reflection-intertwining symmetry, periodic wrap-around vs. two-sided buffers,
+endpoint-Jacobian failure vs. discrete path-integral Lipschitz bounds, and the finite-graph
+1/N stationary floor.
 All 85 audited headline theorems are formally verified in standalone zero-Mathlib Lean 4.36.0
 (-DwarningAsError=true, 0 sorry, standard axioms only), mirrored 1:1 by an AST-audited
 zero-float SymPy/pytest verification suite (5/5 suites, 7/7 pytest -W error) in public MIT
-repository lluiseriksson/almost-reflection-positivity-flow-v2 (tag v1.0.0).
+repository lluiseriksson/almost-reflection-positivity-flow-v2 (tag v1.0.1).
 
 1
 
@@ -548,11 +547,11 @@ arithmetic (Figure 1) sharpen Theorem 3.3:
 • Massive propagator (M = 2, ρ = 12 , τ = 14 ): For f = (0, 0, 5, −7), ⟨Θf, K1/2 f ⟩ = 98 > 0,
 whereas ⟨Θ(G1/4 f ), K1/2 (G1/4 f )⟩ = − 25
 16 < 0 (witness_expKernel_M2_concrete). Moreover,
-the 2 × 2 flowed OS Gram matrix on H+ has exact rational trace 47
-64 and determinant
+as independently verified in exact rational arithmetic in SymPy Suite 2, the 2 × 2 flowed OS
 75
-− 4096
-< 0, proving one strictly positive and one strictly negative eigenvalue.
+Gram matrix on H+ has trace 47
+64 and determinant − 4096 < 0, proving one strictly positive
+and one strictly negative eigenvalue.
 • Ultralocal kernel (M = 2, τ = 14 ): For f = (0, 0, 1, −4), ⟨Θf, If ⟩ = 0 transitions to
 ⟨Θ(G1/4 f ), I(G1/4 f )⟩ = − 14 < 0 (witness_ultralocal_M2_integer).
 • Periodic-torus wrap-around (M = 3, τ = 14 ): For f = (0, 0, 0, 0, −4, 1) supported at distance
@@ -742,8 +741,9 @@ Forms). ( Lean 4: he at It er Ne um an n_ le ak ag e_ l2 _c he rn of f , qu an t
 he rn of f , qu an ti ta ti ve _a lm os t_ rp _b al li st ic _l am 2 , qu an ti ta ti ve _a lm os t_ rp _g au ss
 ia n_ dy ad ic .) Let M ≥ 1, 0 ≤ τ ≤ 1/2, and let W be any symmetric Θ-invariant RP kernel on
 P
-Fin(2M ) with Schur norm maxi j |Wi,j | ≤ CW . For any observable f buffered at distance R
-from H− and any m ≥ 0:
+P
+Fin(2M ) with symmetric Schur row/column norm maxi j |Wi,j | = maxj i |Wi,j | ≤ CW . For
+any observable f buffered at distance R from H− and any m ≥ 0:
 1. Universal Algebraic Chernoff Bound: For every tilting parameter λ > 1,
 m
 −R
@@ -761,15 +761,15 @@ m
 (7)
 
 2. Ballistic / Large-Deviation Specialization (λ = 2):
+
+
 m
 −R
 ⟨Θ(Gm
+1+
 τ f ), W (Gτ f )⟩ ≥ −4 CW 2
 
-
-
 τ
-1+
 2
 
 m
@@ -777,8 +777,9 @@ m
 ∥f ∥22 .
 
 3. Transcendental-Free Gaussian-Exponent Dyadic Decay (2−b ): For any integers b, r, s ∈ N
-with r ≥ 1, br ≤ R, m ≤ bs, and Gaussian-regime scaling 18sτ ≤ r2 (equivalently
-R2 /(mτ ) ≥ 18b), setting λ := 1 + 3/r yields λ−R M (λ, τ )m ≤ 2−b , and hence
+with r ≥ 1, br ≤ R, m ≤ bs, and Gaussian-regime scaling 18sτ ≤ r2 (which implies
+R2 /(mτ ) ≥ 18b whenever mτ > 0; integer divisibility governs exact block choices), setting
+λ := 1 + 3/r yields λ−R M (λ, τ )m ≤ 2−b , and hence
 m
 −b
 ⟨Θ(Gm
@@ -902,10 +903,14 @@ horizon R > m.
 Finite-Volume Spectral-Gap Distortion and Ghost/Tachyonic
 Obstructions
 
-When an exact OS Gram matrix G0 ⪰ 0 and transfer quadratic form T0 on an excited subspace
-are replaced by almost-RP flowed counterparts Gε = G0 + E and TεT = T0 + ET satisfying
-|⟨v, Ev⟩| ≤ ε∥v∥22 and |⟨v, ET v⟩| ≤ εT ∥v∥22 , two distinct failure modes arise: gap closure (tachyonic
-instability) and negative-norm ghosts.
+Section 4 bounds the one-sided negative cross-plane leakage of Gm
+τ (bridged directly to coercivity
+survival in gaussian_almost_rp_floor_bridge). To analyze two-sided spectral distortion in
+full generality—including any O(mτ ) interior H+ diffusion of observables—we formulate an
+abstract finite-dimensional matrix-perturbation theorem: when an exact OS Gram matrix G0 ⪰ 0
+and transfer quadratic form T0 on an excited subspace are replaced by perturbed counterparts
+Gε = G0 + E and TεT = T0 + ET satisfying |⟨v, Ev⟩| ≤ ε∥v∥22 and |⟨v, ET v⟩| ≤ εT ∥v∥22 , two
+distinct failure modes arise: gap closure (tachyonic instability) and negative-norm ghosts.
 Theorem 5.1 (Coercivity Survival and Symmetric Two-Sided Rayleigh Distortion). ( Lean 4:
 al mo st _r p_ co er ci vi ty _s ur vi va l , al mo st _r p_ ra yl ei gh _u pp er _d is to rt io n , al mo st
 _r p_ ra yl ei gh _l ow er _d is to rt io n , sp ec tr al _g ap _s ur vi va l_ th re sh ol d .) Fix a nonzero
@@ -917,12 +922,12 @@ bounds γmin ⟨v, G0 v⟩ ≤ ⟨v, T0 v⟩ ≤ γ⟨v, G0 v⟩ (0 ≤ γmin �
 2. Symmetric Two-Sided Rayleigh Envelope: The perturbed transfer ratio Rε (v) := ⟨v,(T
 ⟨v,(G0 +E)v⟩
 obeys
-γmin ε + εT
 γε + εT
+γmin ε + εT
+γmin −
 ≤ Rε (v) ≤ γ +
 .
 (9)
-γmin −
 µ−ε
 µ−ε
 
@@ -937,11 +942,11 @@ strictly (Rε (v) < 1), with explicit lower bound
 Remark 5.2 (Subtlety Caught During Lean Formalization). A naive heuristic for the lower
 bound in (9) might expect denominator µ + ε (from upper-bounding G0 + E). During Lean 4
 mechanization, that stronger denominator proved false at γmin = 0, E = −ε, ET = −εT : for
-µ = 1/4, ε = 1/16, εT = 1/32, Rε = −1/6 < −1/10 = −εT /(µ + ε). The exact universal lower
-bound requires the symmetric denominator µ − ε on both sides of (9).
 10
 
-Theorem 5.3 (Sharpness: Parametric Tachyonic and Ghost Obstructions). ( Lean 4: gh os t_
+µ = 1/4, ε = 1/16, εT = 1/32, Rε = −1/6 < −1/10 = −εT /(µ + ε). The exact universal lower
+bound requires the symmetric denominator µ − ε on both sides of (9).
+Theorem 5.3 (Sharpness: Parametric Tachyonic and Ghost Obstructions). ( Lean 4: gh os t_
 mo de _p ar am et ri c_ ob st ru ct io n , ga p_ cl os in g_ ta ch yo ni c_ ob st ru ct io n , os _c au ch y_ sc
 hw ar z_ fa il ur e_ un de r_ gh os t , co nc re te _t hr ee _r eg im e_ ra ti on al _w it ne ss .) Consider
 G0 = diag(1, µ), T0 = diag(1, γµ), E = diag(0, −ε), ET = diag(0, εT ) on K 2 , with vacuum
@@ -970,6 +975,10 @@ ghost ( 83 , 0) gives norm − 18 < 0 and violates OS Cauchy–Schwarz (Figure 3
 (a) Three-Regime Spectral Phase Diagram (γ = 1/2)
 Safe: ε + εT < (1 − γ)μ (γeff < 1)
 
+2.0
+
+Tachyonic: ε < μ, ε + εT ≥ (1 − γ)μ
+
 + εT
 Upper bound γ + γε
 μ−ε
@@ -990,10 +999,6 @@ Normalized transfer defect εT/μ
 
 Proved two-sided distortion band
 
-2.0
-
-Tachyonic: ε < μ, ε + εT ≥ (1 − γ)μ
-
 Tachyonic (γeff = 43 )
 
 0.4
@@ -1001,8 +1006,9 @@ Tachyonic (γeff = 43 )
 0.2
 
 Ghost (− 18 < 0)
+Safe (γeff = 56 )
 
-1.5
+0.2
 
 Gap-closure threshold Rε = 1
 Unperturbed physical γ = 1/2
@@ -1020,12 +1026,10 @@ Sharp threshold
 
 −1.0
 
-Safe (γeff = 56 )
-
 0.0
 0.0
 
-0.2
+1.5
 
 0.4
 
@@ -1077,7 +1081,6 @@ nOneDefectAudit) formalizes every mathematical obstruction B–G alongside its e
 finite-lattice counterpart:
 Theorem 6.1 (Formal Resolution of Version 1 Defects B–G). ( Lean 4 module: Ve rs io nO ne De
 fe ct Au di t .) Over any linearly ordered field K:
-
 11
 
 1. Defect B (Gauge-Mode Stationarity Refutes v1 Lemma 3.1; defectB_gauge_mode_refut
@@ -1130,15 +1133,15 @@ P
 Formal Verification, Zero-Float Reproducibility, and Limitations
 
 All artifacts are released under the MIT license in public repository https://github.com/lluis
-eriksson/almost-reflection-positivity-flow-v2 (tag v1.0.0) with deterministic GitHub
+eriksson/almost-reflection-positivity-flow-v2 (tag v1.0.1) with deterministic GitHub
 Actions CI running:
 1. lake build on pinned leanprover/lean4:v4.36.0 with -DwarningAsError=true and
 zero external Lean dependencies;
-2. lakeenvleanlean/AuditAxioms.lean confirming 85 audited declarations in AlmostRPFlow
-and 0 forbidden axioms (sorryAx, ofReduceBool, trustCompiler);
-3. python3src/verify_zero_float.py and pytest-v-Werrortests/ verifying AST zero-float
-compliance (0 violations across src/ and tests/), exact symbolic/rational proofs across all
-five suites, and writing data/verification_summary.json.
+2. lake env lean lean/AuditAxioms.lean confirming 85 audited declarations in AlmostRP
+Flow and 0 forbidden axioms (sorryAx, ofReduceBool, trustCompiler);
+3. python3 src/verify_zero_float.py and pytest -v -W error tests/ verifying AST
+zero-float compliance (0 violations across src/ and tests/), exact symbolic/rational proofs
+across all five suites, and writing data/verification_summary.json.
 
 12
 
